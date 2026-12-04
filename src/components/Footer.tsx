@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { SITE } from "@/data/site";
+import { RELATED_PAGES } from "@/data/pages";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-white/10 bg-[#080807] text-white/60">
+      <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-24 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="space-y-2">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-serif text-xl tracking-[0.2em] text-white">
+              {SITE.shortName}
+            </span>
+            <span className="text-[10px] tracking-[0.38em] text-[#d4a24c] uppercase">
+              {SITE.subLabel}
+            </span>
+          </div>
+          <p className="text-xs tracking-[0.08em] text-white/60">
+            {SITE.address.full} ·{" "}
+            <a
+              href={SITE.phoneHref}
+              className="text-white/85 hover:text-[#d4a24c] transition-colors"
+            >
+              {SITE.phoneDashed}
+            </a>{" "}
+            · Deer Valley Airport ({SITE.address.icao})
+          </p>
+        </div>
+
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center gap-x-7 gap-y-2"
+        >
+          {RELATED_PAGES.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-[11px] uppercase tracking-[0.2em] text-white/65 hover:text-[#d4a24c] transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  );
+}

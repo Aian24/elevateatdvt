@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elevate at DVT — Next.js & TypeScript Demo
 
-## Getting Started
+Modern Next.js (App Router) + TypeScript + Tailwind CSS + Framer Motion rebuild of [elevateatdvt.com](https://elevateatdvt.com/), built for Vercel demo deployment without altering the live production website.
 
-First, run the development server:
+See [PLAN.md](./PLAN.md) for the full architecture and asset inventory.
+
+## Key Highlights
+
+- **Exact Pages & Copy Preserved:** `/`, `/facility/`, `/membership/`, `/fuel-handling/`, and `/faq/`
+- **Zip Code Fix:** Updated all visible addresses, Google Maps links, and Schema.org JSON-LD from `85310` to **`85027`** (`22644 N 17th Ave, Phoenix, AZ 85027`)
+- **Self-Contained Assets:** All 20 images, icons, and ambient hero videos extracted into `public/assets/`
+- **Interactive Features:**
+  - Animated flying private-jet contrails across hero, sections, and subpages
+  - Vertical right-edge airplane scrollbar (`FL450` → `KDVT`) & `Climb` scroll-to-top jet
+  - Interactive `KDVT` live ADS-B / animated radar scope with click-to-lock telemetry and outbound destination vectors
+  - Interactive 5-pillar Experience showcase, equal-height Facility spotlight + lightbox, and FAQ accordion
+  - Active navbar tracking across both subpage routes and home scroll sections
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vercel Deployment (Demo vs Production)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push to GitHub and import the repository in Vercel.
+2. By default (`NEXT_PUBLIC_DEMO_MODE=true`), `robots.txt` disallows crawling and meta `robots` uses `noindex, nofollow` so your Vercel demo URL does not compete with the live domain in search results.
+3. When promoting to production on `elevateatdvt.com`, set:
+   - `NEXT_PUBLIC_DEMO_MODE=false`
+   - `NEXT_PUBLIC_SITE_URL=https://elevateatdvt.com`
+   - Optionally configure `RESEND_API_KEY` or `INQUIRE_WEBHOOK_URL` (see `.env.example`) for `/api/inquire` delivery.

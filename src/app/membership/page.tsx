@@ -1,0 +1,181 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { buildSubpageJsonLd } from "@/data/pages";
+import { SITE } from "@/data/site";
+import { JsonLd } from "@/components/JsonLd";
+import { SubpageShell } from "@/components/SubpageShell";
+
+export const metadata: Metadata = {
+  title: "Private Hangar Membership at KDVT",
+  description:
+    "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, lounge amenities, and discreet operations for aircraft owners.",
+  alternates: {
+    canonical: "/membership/",
+    languages: {
+      "en-US": "/membership/",
+      "x-default": "/membership/",
+    },
+  },
+  openGraph: {
+    title: "Private Hangar Membership at KDVT | Elevate at DVT",
+    description:
+      "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, lounge amenities, and discreet operations for aircraft owners.",
+    url: "/membership/",
+    images: [{ url: "/assets/exterior-facade.jpg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Private Hangar Membership at KDVT | Elevate at DVT",
+    description:
+      "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, lounge amenities, and discreet operations for aircraft owners.",
+  },
+};
+
+const MEMBERSHIP_INCLUDES = [
+  "Access to Elevate’s private hangar environment at KDVT",
+  "Coordination for discreet arrivals and departures",
+  "Use of lounge, café, and boardroom amenities",
+  "Priority runway access culture with expedited handling",
+  "Competitive on-site Jet-A options with transparent pricing",
+  "Direct operations contact for scheduling and special requests",
+];
+
+export default function MembershipPage() {
+  const jsonLd = buildSubpageJsonLd({
+    path: "/membership/",
+    pageName: "Private Hangar Membership at Elevate DVT",
+    breadcrumbName: "Membership",
+    description:
+      "Invitation-based private hangar membership at Deer Valley Airport.",
+    serviceName: "Private Hangar Membership",
+    serviceDescription:
+      "Invitation-based hangar membership with dedicated access, priority handling, and refined amenities.",
+  });
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <SubpageShell
+        kicker="Membership"
+        titleLine1="Private membership."
+        titleLine2="By invitation."
+        lede="Dedicated hangar access, refined amenities, and personalized operations for owners who value privacy and time."
+        breadcrumb="Membership"
+      >
+        <section className="space-y-4">
+          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+            Private membership, by invitation
+          </h2>
+          <p className="font-light text-base leading-relaxed text-white/78">
+            Elevate membership is designed around one idea: your aircraft, your
+            schedule, and your privacy. Members receive dedicated hangar access,
+            priority handling culture, and a private facility experience at Deer
+            Valley Airport.
+          </p>
+        </section>
+
+        <section className="space-y-5">
+          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+            What membership typically includes
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+            {MEMBERSHIP_INCLUDES.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 p-4 rounded-sm border border-white/15 bg-[#11100d]"
+              >
+                <Check className="w-4 h-4 text-[#d4a24c] mt-0.5 shrink-0" />
+                <span className="text-sm font-light leading-relaxed text-white/85">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+            How access works
+          </h2>
+          <p className="font-light text-base leading-relaxed text-white/78">
+            Because Elevate is private, availability and membership fit are
+            reviewed individually. Operations evaluates aircraft profile,
+            timing, and hangar requirements before confirming access.
+          </p>
+          <p className="font-light text-base leading-relaxed text-white/78">
+            Most conversations begin with a short inquiry covering aircraft
+            type, preferred timing, and whether you need overnight storage,
+            based hangar space, or flexible transient support.
+          </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+            Is Elevate right for you?
+          </h2>
+          <p className="font-light text-base leading-relaxed text-white/78">
+            If you want a public FBO counter experience, Elevate is not the
+            model. If you want a quieter, invitation-based hangar home with
+            refined amenities and predictable handling at{" "}
+            <Link
+              href="/facility/"
+              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+            >
+              Deer Valley Airport
+            </Link>
+            , it is built for exactly that.
+          </p>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+            What sets Elevate apart from a traditional FBO
+          </h2>
+          <p className="font-light text-base leading-relaxed text-white/78">
+            Traditional FBOs at busy airports serve hundreds of transient aircraft
+            per day. Elevate serves a private membership community. The
+            difference shows in every interaction: no shared lobbies, no counter
+            queues, no anonymous handling. Your aircraft is stored, staged, and
+            fueled by a team that knows your preferences.
+          </p>
+          <p className="font-light text-base leading-relaxed text-white/78">
+            Members also benefit from{" "}
+            <Link
+              href="/fuel-handling/"
+              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+            >
+              transparent Jet-A pricing
+            </Link>{" "}
+            and expedited runway access that larger facilities cannot
+            consistently deliver.
+          </p>
+          <p className="font-light text-base leading-relaxed text-white/78">
+            <Link
+              href="/#contact"
+              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+            >
+              Request membership access
+            </Link>
+            , email{" "}
+            <a
+              href={`mailto:${SITE.email}`}
+              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+            >
+              {SITE.email}
+            </a>
+            , or call{" "}
+            <a
+              href={SITE.phoneHref}
+              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+            >
+              {SITE.phoneDashed}
+            </a>
+            .
+          </p>
+        </section>
+      </SubpageShell>
+    </>
+  );
+}
+
