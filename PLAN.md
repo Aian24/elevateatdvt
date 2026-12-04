@@ -8,7 +8,7 @@
 
 - **Framework:** Next.js 16 (App Router) with React 19 & strict TypeScript
 - **Styling:** Tailwind CSS v4 with obsidian black (`#080807`), aviation gold (`#d4a24c` / `#f2c977`), and crisp white (`#ffffff`) tokens
-- **Typography:** `Playfair Display` (editorial serif), `Plus Jakarta Sans` (UI sans), and `JetBrains Mono` (cockpit telemetry) via `next/font/google`
+- **Typography:** `Montserrat` (modern geometric aviation display), `Inter` (clean UI sans), and `JetBrains Mono` (cockpit telemetry) via `next/font/google`
 - **Animations:** `framer-motion` + custom SVG private-jet animations & scroll-linked motion
 - **Deployment Target:** Vercel (`src/app/api/inquire/route.ts` API route, `robots.ts` & `sitemap.ts` with `NEXT_PUBLIC_DEMO_MODE` toggle)
 
@@ -55,3 +55,4 @@ All 20 verified files extracted from `https://elevateatdvt.com/assets/`:
 - **Interactive Facility Gallery:** Equal-height spotlight card paired with 5 space selector cards and a full-screen keyboard-accessible lightbox.
 - **Interactive `KDVT` Radar Scope:** Live ADS-B feed (`airplanes.live` / `adsb.lol`) with smooth animated telemetry fallback, rotating sweep beam, expanding pulse rings, sweep-reactive blip pings, live cursor `HDG / NM` readout, click-to-lock aircraft telemetry HUD, and clickable member destinations that launch animated outbound jets.
 - **Scroll & Airplane Motion:** Right-edge vertical `AirplaneScrollbar` (`FL450` → `KDVT`) that flips nose-up/down with scroll direction, floating `Climb` scroll-to-top jet button, bi-directional scroll fade-in/out & parallax (`ScrollReveal` / `ScrollParallax`), and ambient `HeroFlightPath` / `SectionFlybyJets` contrails across pages.
+

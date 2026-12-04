@@ -1,31 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Playfair_Display,
-  Plus_Jakarta_Sans,
+  Montserrat,
+  Inter,
   JetBrains_Mono,
 } from "next/font/google";
 import { SITE } from "@/data/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-display",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  variable: "--font-jakarta",
+  variable: "--font-sans-ui",
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  variable: "--font-mono-ui",
   display: "swap",
 });
 
@@ -88,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${montserrat.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#080807] text-white">
         <a

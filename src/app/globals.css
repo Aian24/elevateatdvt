@@ -17,9 +17,9 @@
   --color-foreground: var(--ink);
   --color-gold: var(--gold);
   --color-gold-bright: var(--gold-bright);
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-serif: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-ui), ui-monospace, monospace;
 }
 
 html {
@@ -39,7 +39,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -59,6 +59,7 @@ body {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -69,6 +70,7 @@ body {
     transform: translate(-50%, -50%) scale(0.2);
     opacity: 0.95;
   }
+
   100% {
     transform: translate(-50%, -50%) scale(1.2);
     opacity: 0;
@@ -76,12 +78,14 @@ body {
 }
 
 @keyframes strobePulse {
+
   0%,
   75%,
   100% {
     opacity: 0.25;
     transform: scale(0.9);
   }
+
   82% {
     opacity: 1;
     transform: scale(1.35);
@@ -104,6 +108,7 @@ body {
   html {
     scroll-behavior: auto;
   }
+
   .radar-sweep,
   .radar-ping,
   .jet-strobe {
