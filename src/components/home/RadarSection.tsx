@@ -118,6 +118,8 @@ export function RadarSection() {
   const osReduced = useReducedMotion();
   const prefersReduced = hydrated && Boolean(osReduced);
   const scopeRef = useRef<HTMLDivElement | null>(null);
+  const sweepRef = useRef<HTMLDivElement | null>(null);
+  const sweepDegRef = useRef<number>(0);
   const [aircraft, setAircraft] = useState<Aircraft[]>([]);
   const [source, setSource] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -126,7 +128,6 @@ export function RadarSection() {
   );
   const [sweepActive, setSweepActive] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
-  const [sweepAngle, setSweepAngle] = useState(0);
   const [cursorTelemetry, setCursorTelemetry] = useState<{
     bearing: number;
     distNm: number;
@@ -134,6 +135,7 @@ export function RadarSection() {
   const [secondsAgo, setSecondsAgo] = useState<number>(0);
 
   const modeRef = useRef<"init" | "live" | "demo">("init");
+  const liveRef = useRef<Aircraft[]>([]);
   const demoRef = useRef<Aircraft[]>([]);
   const lastUpdateRef = useRef<number>(0);
 
@@ -157,11 +159,16 @@ export function RadarSection() {
         };
         if (!json.ok || !Array.isArray(json.aircraft)) continue;
 
+        // Filter out distant ground-parked traffic (e.g., Sky Harbor) so only flying aircraft + KDVT ground appear
+        const filtered = json.aircraft.filter(
+          (a) => !(a.onGround && a.dist > 2.5)
+        );
         modeRef.current = "live";
+        liveRef.current = filtered;
         lastUpdateRef.current = Date.now();
         setSecondsAgo(0);
         setSource(json.source || "ADS-B Live");
-        setAircraft(json.aircraft);
+        setAircraft(filtered);
         return;
       } catch {
         // try next endpoint
@@ -179,35 +186,53 @@ export function RadarSection() {
   }, []);
 
   useEffect(() => {
+    if (!sweepActive) return;
+    let rafId = 0;
+    let lastTs = performance.now();
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.1, (now - lastTs) / 1000);
+      lastTs = now;
+      // Full 360deg rotation every 4.5 seconds (80 deg/sec) with zero React re-renders
+      sweepDegRef.current = (sweepDegRef.current + dt * 80) % 360;
+      if (sweepRef.current) {
+        sweepRef.current.style.transform = `rotate(${sweepDegRef.current.toFixed(2)}deg)`;
+      }
+      rafId = requestAnimationFrame(frame);
+    };
+
+    rafId = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(rafId);
+  }, [sweepActive]);
+
+  useEffect(() => {
     let cancelled = false;
     const runFetch = () => {
       if (!cancelled) void fetchFeed();
     };
     const initTimer = setTimeout(runFetch, 0);
-    const poll = setInterval(runFetch, 12000);
+    const poll = setInterval(runFetch, 10000);
 
-    // Smooth 60ms radar sweep & gentle position interpolation
-    const tick = setInterval(() => {
+    // 1Hz smooth dead-reckoning for BOTH live & demo airborne traffic (zero-flicker GPU CSS transitions)
+    const stepMotion = setInterval(() => {
       if (cancelled || !sweepActive) return;
 
-      setSweepAngle((prev) => (prev + 3.2) % 360);
-
-      if (modeRef.current === "demo") {
-        demoRef.current = demoRef.current.map((a) => {
-          const dt = 0.65;
-          const distM = (a.gs || 0) * 0.514444 * dt;
+      const advanceList = (list: Aircraft[], wrapOnEdge: boolean) =>
+        list.map((a) => {
+          if (a.onGround || !a.gs || a.gs < 15) return a;
+          const distM = a.gs * 0.514444 * 1.0;
           const nextLat =
             a.lat + (distM * Math.cos((a.track * Math.PI) / 180)) / 111320;
           const nextLon =
             a.lon +
             (distM * Math.sin((a.track * Math.PI) / 180)) /
-            (111320 * Math.cos((a.lat * Math.PI) / 180));
+              (111320 * Math.cos((a.lat * Math.PI) / 180));
           let dist = haversineNm(DVT.lat, DVT.lon, nextLat, nextLon);
           let bearing = bearingDeg(DVT.lat, DVT.lon, nextLat, nextLon);
           let lat = nextLat;
           let lon = nextLon;
           let track = a.track;
-          if (dist > RADAR_RANGE_NM * 0.94) {
+          if (wrapOnEdge && dist > RADAR_RANGE_NM * 0.94) {
             bearing = (bearing + 145) % 360;
             const p = projLatLon(bearing, RADAR_RANGE_NM * 0.85);
             lat = p.lat;
@@ -217,11 +242,15 @@ export function RadarSection() {
           }
           return { ...a, lat, lon, dist, bearing, track };
         });
-        lastUpdateRef.current = Date.now();
-        setSecondsAgo(0);
+
+      if (modeRef.current === "live" && liveRef.current.length > 0) {
+        liveRef.current = advanceList(liveRef.current, false);
+        setAircraft([...liveRef.current]);
+      } else if (modeRef.current === "demo" && demoRef.current.length > 0) {
+        demoRef.current = advanceList(demoRef.current, true);
         setAircraft([...demoRef.current]);
       }
-    }, 60);
+    }, 1000);
 
     const clock = setInterval(() => {
       if (cancelled || !lastUpdateRef.current) return;
@@ -234,7 +263,7 @@ export function RadarSection() {
       cancelled = true;
       clearTimeout(initTimer);
       clearInterval(poll);
-      clearInterval(tick);
+      clearInterval(stepMotion);
       clearInterval(clock);
     };
   }, [fetchFeed, sweepActive]);
@@ -251,22 +280,22 @@ export function RadarSection() {
 
   const blips = useMemo(() => {
     const R = 47;
-    return sortedFlights.slice(0, 50).map((a, idx) => {
-      const r = (Math.min(a.dist, RADAR_RANGE_NM) / RADAR_RANGE_NM) * R;
-      const ang = (a.bearing * Math.PI) / 180;
-      const x = 50 + r * Math.sin(ang);
-      const y = 50 - r * Math.cos(ang);
-      const sweepDiff = Math.abs(((sweepAngle - a.bearing + 540) % 360) - 180);
-      const justSwept = sweepActive && sweepDiff < 18;
-      return {
-        ...a,
-        x,
-        y,
-        justSwept,
-        showLabel: showLabels && !a.onGround && idx < 7,
-      };
-    });
-  }, [sortedFlights, showLabels, sweepAngle, sweepActive]);
+    return sortedFlights
+      .filter((a) => a.dist <= RADAR_RANGE_NM)
+      .slice(0, 40)
+      .map((a, idx) => {
+        const r = (Math.min(a.dist, RADAR_RANGE_NM) / RADAR_RANGE_NM) * R;
+        const ang = (a.bearing * Math.PI) / 180;
+        const x = 50 + r * Math.sin(ang);
+        const y = 50 - r * Math.cos(ang);
+        return {
+          ...a,
+          x,
+          y,
+          showLabel: showLabels && !a.onGround && a.dist > 3 && idx < 6,
+        };
+      });
+  }, [sortedFlights, showLabels]);
 
   const cityVector = useMemo(() => {
     if (!activeCity) return null;
@@ -621,7 +650,7 @@ export function RadarSection() {
             </div>
 
             {/* Expanding Active Pulse Waves across the Radar Circle */}
-            {hydrated && sweepActive && !prefersReduced && (
+            {hydrated && sweepActive && (
               <>
                 <motion.div
                   aria-hidden="true"
@@ -679,10 +708,10 @@ export function RadarSection() {
               W
             </span>
 
-            {/* Live Rotating Radar Sweep Beam + Glowing Trailing Wedge */}
+            {/* Live 60fps Rotating Radar Sweep Beam (direct GPU transform, zero React re-renders) */}
             <div
-              className="absolute inset-0 rounded-full overflow-hidden pointer-events-none"
-              style={{ transform: `rotate(${sweepAngle}deg)` }}
+              ref={sweepRef}
+              className="absolute inset-0 rounded-full overflow-hidden pointer-events-none will-change-transform"
             >
               <div
                 className="absolute inset-0"
@@ -744,7 +773,7 @@ export function RadarSection() {
               </motion.div>
             )}
 
-            {/* Clean Aircraft Blips (no sword-like vector sticks!) */}
+            {/* Smooth-Gliding Gold Aircraft Blips (zero flicker, no distant ground clutter) */}
             {blips.map((b) => {
               const isHighlighted = selectedId === b.id;
               return (
@@ -760,28 +789,23 @@ export function RadarSection() {
                     left: `${b.x.toFixed(2)}%`,
                     top: `${b.y.toFixed(2)}%`,
                   }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 z-[4] transition-all duration-150 ease-linear cursor-pointer p-1.5"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 z-[4] transition-[left,top] duration-1000 ease-linear cursor-pointer p-1.5"
                 >
-                  {/* Sweep Ping Glow when radar beam passes over this plane */}
-                  {(b.justSwept || isHighlighted) && (
+                  {isHighlighted && (
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-0 rounded-full border ${isHighlighted
-                          ? "border-white scale-125"
-                          : "border-[#f2c977]/70 animate-ping"
-                        }`}
+                      className="pointer-events-none absolute inset-0 rounded-full border border-[#f2c977] scale-125"
                     />
                   )}
 
                   <span
-                    className={`block transition-all duration-200 ${isHighlighted
-                        ? "scale-125 text-white drop-shadow-[0_0_12px_rgba(255,255,255,1)]"
-                        : b.justSwept
-                          ? "scale-115 text-[#f2c977] drop-shadow-[0_0_12px_rgba(242,201,119,1)]"
-                          : b.onGround
-                            ? "text-white/55"
-                            : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
-                      }`}
+                    className={`block transition-transform duration-200 ${
+                      isHighlighted
+                        ? "scale-125 text-[#f2c977] drop-shadow-[0_0_12px_rgba(242,201,119,0.95)]"
+                        : b.onGround
+                        ? "text-[#a97d34]"
+                        : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
+                    }`}
                   >
                     <JetIcon className="w-4 h-4" rotation={b.track} />
                   </span>

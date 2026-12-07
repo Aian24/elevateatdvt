@@ -75,6 +75,7 @@ foreach ($sources as $src) {
         if ($dist > $rangeNm) continue;
         $bearing = isset($a['dir']) && is_numeric($a['dir']) ? (float)$a['dir'] : bearingDeg($lat, $lon, $aLat, $aLon);
         $onGround = (($a['alt_baro'] ?? null) === 'ground');
+        if ($onGround && $dist > 2.5) continue;
         $altFt = $onGround ? 0 : (is_numeric($a['alt_baro'] ?? null) ? (float)$a['alt_baro'] : (is_numeric($a['alt_geom'] ?? null) ? (float)$a['alt_geom'] : null));
         $gs = is_numeric($a['gs'] ?? null) ? (float)$a['gs'] : null;
         $track = is_numeric($a['track'] ?? null) ? (float)$a['track'] : $bearing;

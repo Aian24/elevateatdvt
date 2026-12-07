@@ -152,7 +152,10 @@ export async function GET() {
     if (!rawList) continue;
     const aircraft = rawList
       .map(normalizeV2Item)
-      .filter((item): item is LiveAircraft => item !== null)
+      .filter(
+        (item): item is LiveAircraft =>
+          item !== null && !(item.onGround && item.dist > 2.5)
+      )
       .sort((a, b) => a.dist - b.dist);
 
     cachedPayload = { ts: now, source: src.label, aircraft };
