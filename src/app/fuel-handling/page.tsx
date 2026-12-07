@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SubpageShell } from "@/components/SubpageShell";
 
 export const metadata: Metadata = {
-  title: "Jet-A Fuel & Priority Handling at Deer Valley",
+  title: "Jet-A Fuel & Handling at KDVT",
   description:
     "Competitive on-site Jet-A, priority runway access, and full-service line handling for Elevate members at Phoenix Deer Valley Airport (KDVT).",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Jet-A Fuel & Priority Handling at Deer Valley | Elevate at DVT",
+    title: "Jet-A Fuel & Handling at KDVT | Elevate at DVT",
     description:
       "Competitive on-site Jet-A, priority runway access, and full-service line handling for Elevate members at Phoenix Deer Valley Airport (KDVT).",
     url: "/fuel-handling/",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jet-A Fuel & Priority Handling at Deer Valley | Elevate at DVT",
+    title: "Jet-A Fuel & Handling at KDVT | Elevate at DVT",
     description:
       "Competitive on-site Jet-A, priority runway access, and full-service line handling for Elevate members at Phoenix Deer Valley Airport (KDVT).",
   },

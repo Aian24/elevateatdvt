@@ -17,7 +17,7 @@ import { ContactSection } from "@/components/home/ContactSection";
 export const metadata: Metadata = {
   title: "Elevate at DVT — Private Luxury Hangar at Deer Valley Airport",
   description:
-    "The premier luxury hangar at Deer Valley Airport (KDVT). Discreet, sophisticated private aviation with priority runway access, competitive fuel pricing, and full service.",
+    "The premier luxury hangar at Deer Valley Airport (KDVT) in Phoenix, AZ 85027. Discreet private aviation, priority runway access, and competitive Jet-A fuel.",
   alternates: {
     canonical: "/",
     languages: {

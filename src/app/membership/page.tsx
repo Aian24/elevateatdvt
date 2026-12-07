@@ -9,7 +9,7 @@ import { SubpageShell } from "@/components/SubpageShell";
 export const metadata: Metadata = {
   title: "Private Hangar Membership at KDVT",
   description:
-    "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, lounge amenities, and discreet operations for aircraft owners.",
+    "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, private lounge, and discreet operations.",
   alternates: {
     canonical: "/membership/",
     languages: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Private Hangar Membership at KDVT | Elevate at DVT",
     description:
-      "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, lounge amenities, and discreet operations for aircraft owners.",
+      "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, private lounge, and discreet operations.",
     url: "/membership/",
     images: [{ url: "/assets/exterior-facade.jpg" }],
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Private Hangar Membership at KDVT | Elevate at DVT",
     description:
-      "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, lounge amenities, and discreet operations for aircraft owners.",
+      "Invitation-based private hangar membership at Deer Valley Airport (KDVT). Dedicated access, priority handling, private lounge, and discreet operations.",
   },
 };
 

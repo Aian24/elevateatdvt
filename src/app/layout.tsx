@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Elevate at DVT",
   },
   description:
-    "The premier luxury hangar at Deer Valley Airport (KDVT). Discreet, sophisticated private aviation with priority runway access, competitive fuel pricing, and full service.",
+    "The premier luxury hangar at Deer Valley Airport (KDVT) in Phoenix, AZ 85027. Discreet private aviation, priority runway access, and competitive Jet-A fuel.",
   authors: [{ name: SITE.name }],
   robots: SITE.isDemoMode
     ? { index: false, follow: false }
@@ -71,7 +71,9 @@ export const metadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/assets/exterior-facade.webp",
+        url: "/assets/exterior-facade.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Elevate at DVT private hangar exterior at Deer Valley Airport",
       },
     ],
@@ -81,7 +83,7 @@ export const metadata: Metadata = {
     title: "Elevate at DVT — Private Luxury Hangar at KDVT",
     description:
       "Private luxury hangar at Deer Valley Airport with priority runway access and full-service handling.",
-    images: ["/assets/exterior-facade.webp"],
+    images: ["/assets/exterior-facade.jpg"],
   },
 };
 
