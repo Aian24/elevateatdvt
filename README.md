@@ -25,11 +25,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Vercel Deployment (Demo vs Production)
+## Plesk & Vercel Deployment
 
-1. Push to GitHub and import the repository in Vercel.
-2. By default (`NEXT_PUBLIC_DEMO_MODE=true`), `robots.txt` disallows crawling and meta `robots` uses `noindex, nofollow` so your Vercel demo URL does not compete with the live domain in search results.
-3. When promoting to production on `elevateatdvt.com`, set:
-   - `NEXT_PUBLIC_DEMO_MODE=false`
-   - `NEXT_PUBLIC_SITE_URL=https://elevateatdvt.com`
-   - Optionally configure `RESEND_API_KEY` or `INQUIRE_WEBHOOK_URL` (see `.env.example`) for `/api/inquire` delivery.
+- **Plesk (`elevateatdvt.com`):** See [PLESK-DEPLOY.md](./PLESK-DEPLOY.md) for both **Option A (Plesk Node.js + `server.js` via Git pull)** and **Option B (PHP 8.3 `httpdocs` static export via `npm run build:plesk` with `radar.php` and `inquire.php`)**.
+- **Vercel:** Push to GitHub and import the repository in Vercel.
+- **SEO & Analytics:** Production indexing (`index, follow`, `sitemap.xml`, `robots.txt`, and GA4 `G-980Q8MQ8YE`) is enabled by default. Set `NEXT_PUBLIC_DEMO_MODE=true` only on staging environments where you want `noindex`.
+- **Inquiry Form Delivery:** Optionally configure `RESEND_API_KEY` or `INQUIRE_WEBHOOK_URL` (see `.env.example`) for `/api/inquire` delivery.

@@ -45,8 +45,8 @@ function bearingDeg(lat1: number, lon1: number, lat2: number, lon2: number) {
   const x =
     Math.cos(lat1 * toR) * Math.sin(lat2 * toR) -
     Math.sin(lat1 * toR) *
-      Math.cos(lat2 * toR) *
-      Math.cos((lon2 - lon1) * toR);
+    Math.cos(lat2 * toR) *
+    Math.cos((lon2 - lon1) * toR);
   return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
@@ -137,87 +137,31 @@ export function RadarSection() {
   const demoRef = useRef<Aircraft[]>([]);
   const lastUpdateRef = useRef<number>(0);
 
-  const normalizeAdsb = useCallback(
-    (raw: Record<string, unknown>): Aircraft | null => {
-      const lat = typeof raw.lat === "number" ? raw.lat : null;
-      const lon = typeof raw.lon === "number" ? raw.lon : null;
-      if (lat == null || lon == null) return null;
-      const dist =
-        typeof raw.dst === "number"
-          ? raw.dst
-          : haversineNm(DVT.lat, DVT.lon, lat, lon);
-      if (dist > RADAR_RANGE_NM) return null;
-      const bearing =
-        typeof raw.dir === "number"
-          ? raw.dir
-          : bearingDeg(DVT.lat, DVT.lon, lat, lon);
-      const onGround = raw.alt_baro === "ground";
-      const altFt = onGround
-        ? 0
-        : typeof raw.alt_baro === "number"
-        ? raw.alt_baro
-        : typeof raw.alt_geom === "number"
-        ? raw.alt_geom
-        : null;
-      const gs = typeof raw.gs === "number" ? raw.gs : null;
-      const track = typeof raw.track === "number" ? raw.track : bearing;
-      const callsign =
-        String(raw.flight || raw.r || raw.hex || "").trim() || "——";
-      const type = String(raw.t || "").trim() || "—";
-      const id = String(raw.hex || callsign);
-      return {
-        id,
-        callsign,
-        type,
-        altFt,
-        onGround,
-        gs,
-        track,
-        dist,
-        bearing,
-        lat,
-        lon,
-      };
-    },
-    []
-  );
-
   const fetchFeed = useCallback(async () => {
-    const endpoints = [
-      {
-        url: `https://api.airplanes.live/v2/point/${DVT.lat}/${DVT.lon}/${RADAR_RANGE_NM}`,
-        label: "ADS-B airplanes.live",
-      },
-      {
-        url: `https://api.adsb.lol/v2/lat/${DVT.lat}/lon/${DVT.lon}/dist/${RADAR_RANGE_NM}`,
-        label: "ADS-B adsb.lol",
-      },
-    ];
+    const proxyEndpoints = ["/api/radar/", "/radar.php"];
 
-    for (const ep of endpoints) {
+    for (const url of proxyEndpoints) {
       try {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 6500);
-        const res = await fetch(ep.url, {
+        const timer = setTimeout(() => ctrl.abort(), 7500);
+        const res = await fetch(url, {
           cache: "no-store",
           signal: ctrl.signal,
         });
         clearTimeout(timer);
         if (!res.ok) continue;
         const json = (await res.json()) as {
-          ac?: Record<string, unknown>[];
-          aircraft?: Record<string, unknown>[];
+          ok?: boolean;
+          source?: string | null;
+          aircraft?: Aircraft[];
         };
-        const rawList = json.ac || json.aircraft || [];
-        const normalized = rawList
-          .map((a) => normalizeAdsb(a))
-          .filter((a): a is Aircraft => a !== null);
+        if (!json.ok || !Array.isArray(json.aircraft)) continue;
 
         modeRef.current = "live";
         lastUpdateRef.current = Date.now();
         setSecondsAgo(0);
-        setSource(ep.label);
-        setAircraft(normalized);
+        setSource(json.source || "ADS-B Live");
+        setAircraft(json.aircraft);
         return;
       } catch {
         // try next endpoint
@@ -232,7 +176,7 @@ export function RadarSection() {
     setSecondsAgo(0);
     setSource("DEMO");
     setAircraft([...demoRef.current]);
-  }, [normalizeAdsb]);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -240,9 +184,9 @@ export function RadarSection() {
       if (!cancelled) void fetchFeed();
     };
     const initTimer = setTimeout(runFetch, 0);
-    const poll = setInterval(runFetch, 15000);
+    const poll = setInterval(runFetch, 12000);
 
-    // Smooth high-frequency flight motion & synchronized radar sweep angle
+    // Smooth 60ms radar sweep & gentle position interpolation
     const tick = setInterval(() => {
       if (cancelled || !sweepActive) return;
 
@@ -257,7 +201,7 @@ export function RadarSection() {
           const nextLon =
             a.lon +
             (distM * Math.sin((a.track * Math.PI) / 180)) /
-              (111320 * Math.cos((a.lat * Math.PI) / 180));
+            (111320 * Math.cos((a.lat * Math.PI) / 180));
           let dist = haversineNm(DVT.lat, DVT.lon, nextLat, nextLon);
           let bearing = bearingDeg(DVT.lat, DVT.lon, nextLat, nextLon);
           let lat = nextLat;
@@ -536,11 +480,10 @@ export function RadarSection() {
                       onClick={() =>
                         setSelectedId((prev) => (prev === f.id ? null : f.id))
                       }
-                      className={`w-full grid grid-cols-5 gap-2 px-4 py-2.5 text-left font-mono text-xs items-center transition-colors cursor-pointer ${
-                        isHighlighted
+                      className={`w-full grid grid-cols-5 gap-2 px-4 py-2.5 text-left font-mono text-xs items-center transition-colors cursor-pointer ${isHighlighted
                           ? "bg-[#d4a24c]/20"
                           : "hover:bg-white/[0.04]"
-                      }`}
+                        }`}
                     >
                       <span className="text-[#f2c977] font-semibold truncate">
                         {f.callsign}
@@ -565,8 +508,8 @@ export function RadarSection() {
                 {source == null
                   ? "connecting…"
                   : isDemo
-                  ? "animated telemetry (live fallback)"
-                  : source}
+                    ? "animated telemetry (live fallback)"
+                    : source}
               </span>
               <span>
                 Updated {secondsAgo < 2 ? "just now" : `${secondsAgo}s ago`}
@@ -596,11 +539,10 @@ export function RadarSection() {
                         prev?.name === city.name ? null : city
                       )
                     }
-                    className={`text-xs font-normal px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
-                      isActive
+                    className={`text-xs font-normal px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${isActive
                         ? "border-[#d4a24c] bg-[#d4a24c] text-[#080807] font-medium"
                         : "border-white/15 text-white/75 hover:border-[#d4a24c]/60 hover:text-[#f2c977]"
-                    }`}
+                      }`}
                   >
                     {city.name}
                   </button>
@@ -639,11 +581,10 @@ export function RadarSection() {
             <button
               type="button"
               onClick={() => setShowLabels((v) => !v)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm border font-mono text-[10px] uppercase tracking-[0.2em] cursor-pointer transition-colors ${
-                showLabels
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm border font-mono text-[10px] uppercase tracking-[0.2em] cursor-pointer transition-colors ${showLabels
                   ? "border-[#d4a24c]/70 bg-[#d4a24c]/15 text-[#f2c977]"
                   : "border-white/20 bg-[#11100d] text-white/60"
-              }`}
+                }`}
             >
               <Tag className="w-3 h-3" />
               <span>Callsigns</span>
@@ -825,24 +766,22 @@ export function RadarSection() {
                   {(b.justSwept || isHighlighted) && (
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-0 rounded-full border ${
-                        isHighlighted
+                      className={`pointer-events-none absolute inset-0 rounded-full border ${isHighlighted
                           ? "border-white scale-125"
                           : "border-[#f2c977]/70 animate-ping"
-                      }`}
+                        }`}
                     />
                   )}
 
                   <span
-                    className={`block transition-all duration-200 ${
-                      isHighlighted
+                    className={`block transition-all duration-200 ${isHighlighted
                         ? "scale-125 text-white drop-shadow-[0_0_12px_rgba(255,255,255,1)]"
                         : b.justSwept
-                        ? "scale-115 text-[#f2c977] drop-shadow-[0_0_12px_rgba(242,201,119,1)]"
-                        : b.onGround
-                        ? "text-white/55"
-                        : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
-                    }`}
+                          ? "scale-115 text-[#f2c977] drop-shadow-[0_0_12px_rgba(242,201,119,1)]"
+                          : b.onGround
+                            ? "text-white/55"
+                            : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
+                      }`}
                   >
                     <JetIcon className="w-4 h-4" rotation={b.track} />
                   </span>

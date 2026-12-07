@@ -4,7 +4,9 @@ export const SITE = {
   subLabel: "AT DVT",
   tagline: "Personalized aviation, in absolute privacy.",
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://elevateatdvt.com",
-  isDemoMode: process.env.NEXT_PUBLIC_DEMO_MODE !== "false",
+  isDemoMode:
+    process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
+    process.env.VERCEL_ENV === "preview",
   phoneDisplay: "480 · 251 · 5537",
   phoneDashed: "480-251-5537",
   phoneHref: "tel:+14802515537",

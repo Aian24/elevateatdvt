@@ -41,21 +41,35 @@ export function ContactSection() {
     setFeedback("Sending…");
 
     try {
-      const res = await fetch("/api/inquire/", {
+      const payload = JSON.stringify({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        notes: notes.trim(),
+        company_url: honeypot,
+        form_started: startedAtRef.current,
+      });
+
+      let res = await fetch("/api/inquire/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          notes: notes.trim(),
-          company_url: honeypot,
-          form_started: startedAtRef.current,
-        }),
+        body: payload,
       });
+
+      if (res.status === 404 || res.status === 405) {
+        res = await fetch("/inquire.php", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: payload,
+        });
+      }
+
       const json = (await res.json().catch(() => ({ ok: false }))) as {
         ok?: boolean;
         error?: string;
@@ -256,13 +270,12 @@ export function ContactSection() {
             {feedback && (
               <div
                 aria-live="polite"
-                className={`flex items-center gap-2 text-xs tracking-wide ${
-                  status === "ok"
+                className={`flex items-center gap-2 text-xs tracking-wide ${status === "ok"
                     ? "text-[#9dbe88]"
                     : status === "err"
-                    ? "text-[#e09383]"
-                    : "text-white/65"
-                }`}
+                      ? "text-[#e09383]"
+                      : "text-white/65"
+                  }`}
               >
                 {status === "ok" && <CheckCircle2 className="w-4 h-4 shrink-0" />}
                 {status === "err" && <AlertCircle className="w-4 h-4 shrink-0" />}

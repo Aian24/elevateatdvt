@@ -18,10 +18,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/radar.php", "/inquire.php", "/inquiries.csv", "/.form-data/"],
       },
+      { userAgent: "Googlebot", allow: "/" },
+      { userAgent: "GPTBot", allow: "/" },
+      { userAgent: "ChatGPT-User", allow: "/" },
+      { userAgent: "Google-Extended", allow: "/" },
+      { userAgent: "anthropic-ai", allow: "/" },
+      { userAgent: "ClaudeBot", allow: "/" },
     ],
     sitemap: `${base}/sitemap.xml`,
   };
 }
-

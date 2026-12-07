@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:plesk": "node scripts/build-plesk-static.mjs",
     "start": "next start",
+    "start:plesk": "node server.js",
     "lint": "eslint"
   },
   "dependencies": {
