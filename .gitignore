@@ -34,6 +34,10 @@ yarn-error.log*
 .env*
 !.env.example
 
+# private runtime inquiry logs & SMTP secrets
+.form-data/
+inquiries.csv
+
 # vercel
 .vercel
 
