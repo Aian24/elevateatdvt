@@ -6,6 +6,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { SITE } from "@/data/site";
+import { OG_IMAGE_DEFAULT } from "@/data/pages";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -69,21 +70,14 @@ export const metadata: Metadata = {
     description:
       "Private luxury hangar membership at Deer Valley Airport. Priority access, discreet arrivals, white-glove service.",
     url: "/",
-    images: [
-      {
-        url: "/assets/exterior-facade.jpg",
-        width: 1200,
-        height: 1600,
-        alt: "Elevate at DVT private hangar exterior at Deer Valley Airport",
-      },
-    ],
+    images: [OG_IMAGE_DEFAULT],
   },
   twitter: {
     card: "summary_large_image",
     title: "Elevate at DVT — Private Luxury Hangar at KDVT",
     description:
       "Private luxury hangar at Deer Valley Airport with priority runway access and full-service handling.",
-    images: ["/assets/exterior-facade.jpg"],
+    images: [OG_IMAGE_DEFAULT.url],
   },
 };
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildHomeJsonLd, SITE } from "@/data/site";
+import { buildSocialMetadata } from "@/data/pages";
 import { JsonLd } from "@/components/JsonLd";
 import {
   AirplaneScrollbar,
@@ -25,6 +26,12 @@ export const metadata: Metadata = {
       "x-default": "/",
     },
   },
+  ...buildSocialMetadata({
+    title: "Elevate at DVT — Private Luxury Hangar at Deer Valley Airport",
+    description:
+      "The premier luxury hangar at Deer Valley Airport (KDVT) in Phoenix, AZ 85027. Discreet private aviation, priority runway access, and competitive Jet-A fuel.",
+    url: "/",
+  }),
   other: {
     "geo.region": "US-AZ",
     "geo.placename": "Phoenix, Arizona",

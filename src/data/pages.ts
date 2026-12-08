@@ -1,4 +1,45 @@
+import type { Metadata } from "next";
 import { SITE } from "./site";
+
+export const OG_IMAGE_DEFAULT = {
+  url: "/assets/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Elevate at DVT private hangar at Phoenix Deer Valley Airport",
+} as const;
+
+/**
+ * Builds complete OpenGraph and Twitter Card metadata so page-level overrides
+ * never drop siteName, locale, image dimensions, or Twitter image tags.
+ */
+export function buildSocialMetadata(opts: {
+  title: string;
+  description: string;
+  url: string;
+  alt?: string;
+}): Pick<Metadata, "openGraph" | "twitter"> {
+  const image = {
+    ...OG_IMAGE_DEFAULT,
+    alt: opts.alt || OG_IMAGE_DEFAULT.alt,
+  };
+  return {
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: SITE.name,
+      title: opts.title,
+      description: opts.description,
+      url: opts.url,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: opts.title,
+      description: opts.description,
+      images: [image.url],
+    },
+  };
+}
 
 export interface FaqItem {
   question: string;
@@ -148,17 +189,6 @@ export function buildSubpageJsonLd(opts: {
 export function buildFaqJsonLd() {
   const base = "https://elevateatdvt.com";
   const pageUrl = `${base}/faq/`;
-  const schemaItems = FAQ_ITEMS.filter((item) =>
-    [
-      "Where is Elevate at DVT located?",
-      "Is Elevate a public FBO?",
-      "Do you offer Jet-A fuel?",
-      "How do I request membership or a tour?",
-      "Can I store my aircraft overnight or seasonally?",
-      "What types of aircraft does Elevate accommodate?",
-      "Is crew support available?",
-    ].includes(item.question)
-  );
 
   return {
     "@context": "https://schema.org",
@@ -171,7 +201,7 @@ export function buildFaqJsonLd() {
         about: { "@id": `${base}/#localbusiness` },
         inLanguage: "en-US",
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-        mainEntity: schemaItems.map((item) => ({
+        mainEntity: FAQ_ITEMS.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {

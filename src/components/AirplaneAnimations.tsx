@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -463,6 +464,8 @@ export function ScrollReveal({
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const hydrated = useHydrated();
+  const osReduced = useReducedMotion();
+  const prefersReduced = hydrated && Boolean(osReduced);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 0.96", "end 0.06"],
@@ -474,14 +477,14 @@ export function ScrollReveal({
     mass: 0.4,
   });
 
-  const opacity = useTransform(smooth, [0, 0.16, 0.84, 1], [0.08, 1, 1, 0.08]);
-  const y = useTransform(smooth, [0, 0.18, 0.82, 1], [48, 0, 0, -40]);
-  const scale = useTransform(smooth, [0, 0.18, 0.82, 1], [0.96, 1, 1, 0.97]);
+  const opacity = useTransform(smooth, [0, 0.14, 0.86, 1], [0.12, 1, 1, 0.12]);
+  const y = useTransform(smooth, [0, 0.15, 0.85, 1], [42, 0, 0, -34]);
+  const scale = useTransform(smooth, [0, 0.15, 0.85, 1], [0.97, 1, 1, 0.98]);
 
   return (
     <div ref={ref} className={className}>
       <motion.div
-        style={hydrated ? { opacity, y, scale } : undefined}
+        style={hydrated && !prefersReduced ? { opacity, y, scale } : undefined}
         className="will-change-transform"
       >
         {children}
@@ -507,6 +510,8 @@ export function ScrollParallax({
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const hydrated = useHydrated();
+  const osReduced = useReducedMotion();
+  const prefersReduced = hydrated && Boolean(osReduced);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -516,7 +521,7 @@ export function ScrollParallax({
   return (
     <div ref={ref} className={className}>
       <motion.div
-        style={hydrated ? { y } : undefined}
+        style={hydrated && !prefersReduced ? { y } : undefined}
         className={innerClassName}
       >
         {children}

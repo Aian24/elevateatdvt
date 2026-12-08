@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -61,18 +62,20 @@ export function Navbar() {
         }`}
       >
         <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-24 flex items-center justify-between gap-4">
-          {/* Pure Typographic Logo (no icon) */}
+          {/* Architectural Building-Inspired Brand Logo */}
           <Link
             href="/"
-            className="group flex items-baseline gap-2.5 focus-visible:outline-none"
+            className="group flex items-center focus-visible:outline-none shrink-0"
             aria-label="Elevate at DVT home"
           >
-            <span className="font-serif text-2xl sm:text-[27px] font-medium tracking-[0.22em] text-white group-hover:text-[#f2c977] transition-colors">
-              {SITE.shortName}
-            </span>
-            <span className="text-[10px] font-medium tracking-[0.42em] text-[#d4a24c] uppercase">
-              {SITE.subLabel}
-            </span>
+            <Image
+              src="/assets/navbar-logo.png"
+              alt="Elevate at DVT"
+              width={720}
+              height={216}
+              priority
+              className="h-9 sm:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
+            />
           </Link>
 
           <nav

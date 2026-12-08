@@ -220,18 +220,32 @@ export function buildHomeJsonLd() {
         inLanguage: "en-US",
       },
       {
-        "@type": ["LocalBusiness", "Airport"],
+        "@type": "LocalBusiness",
         "@id": `${url}/#localbusiness`,
         name: SITE.name,
         alternateName: "Elevate Hangar Deer Valley",
         url: `${url}/`,
-        image: `${url}/assets/exterior-facade.jpg`,
-        logo: `${url}/assets/favicon-32.png`,
+        image: [
+          `${url}/assets/og-image.jpg`,
+          `${url}/assets/exterior-facade.jpg`,
+        ],
+        logo: {
+          "@type": "ImageObject",
+          url: `${url}/assets/apple-touch-icon.png`,
+          width: 180,
+          height: 180,
+        },
         telephone: SITE.phoneSchema,
         email: SITE.email,
         priceRange: "$$$$",
         description:
           "Private luxury hangar membership at Deer Valley Airport (KDVT) offering priority runway access, competitive Jet-A pricing, lounge, boardroom, and full-service line handling.",
+        containedInPlace: {
+          "@type": "Airport",
+          name: SITE.address.airportName,
+          iataCode: SITE.address.iata,
+          icaoCode: SITE.address.icao,
+        },
         address: {
           "@type": "PostalAddress",
           streetAddress: SITE.address.street,
@@ -301,7 +315,12 @@ export function buildHomeJsonLd() {
         "@id": `${url}/#organization`,
         name: SITE.name,
         url: `${url}/`,
-        logo: `${url}/assets/favicon-32.png`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${url}/assets/apple-touch-icon.png`,
+          width: 180,
+          height: 180,
+        },
         telephone: SITE.phoneSchema,
         email: SITE.email,
         address: {
@@ -322,36 +341,6 @@ export function buildHomeJsonLd() {
         telephone: SITE.phoneSchema,
         email: SITE.email,
         url: `${url}/#contact`,
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}/#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Where is Elevate at DVT located?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Elevate is located at ${SITE.address.full}, in the Northwest Airpark at Phoenix Deer Valley Airport (KDVT).`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What services does Elevate at DVT offer?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Elevate offers private hangar membership, priority runway access, competitive on-site Jet-A fuel, lounge and boardroom amenities, and full-service line handling.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "How do I request access or membership?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Request access through the form on elevateatdvt.com, call Operations at 480-251-5537, or email jonathant@elevateatdvt.com. Membership is private and by invitation.",
-            },
-          },
-        ],
       },
     ],
   };

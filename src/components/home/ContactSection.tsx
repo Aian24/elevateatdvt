@@ -6,6 +6,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import { SITE, TRUST_CHIPS } from "@/data/site";
 import { RELATED_PAGES } from "@/data/pages";
+import { trackGaEvent } from "@/lib/analytics";
 import {
   JetIcon,
   ScrollParallax,
@@ -80,6 +81,10 @@ export function ContactSection() {
 
       setStatus("ok");
       setFeedback("Thank you — our operations team will be in touch.");
+      trackGaEvent("generate_lead", {
+        form_name: "request_access",
+        method: "website_form",
+      });
       setName("");
       setEmail("");
       setPhone("");
@@ -142,6 +147,12 @@ export function ContactSection() {
               </div>
               <a
                 href={SITE.phoneHref}
+                onClick={() =>
+                  trackGaEvent("contact_click", {
+                    contact_type: "phone",
+                    location: "contact_section",
+                  })
+                }
                 className="mt-1 inline-flex items-center gap-2 font-mono text-sm tracking-[0.06em] text-[#d4a24c] hover:text-[#f2c977] transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
@@ -160,6 +171,12 @@ export function ContactSection() {
                 href={SITE.address.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackGaEvent("contact_click", {
+                    contact_type: "maps",
+                    location: "contact_section",
+                  })
+                }
                 className="mt-1 inline-flex items-center gap-1.5 text-sm font-light tracking-[0.06em] text-white/75 hover:text-[#f2c977] transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#d4a24c]" />
@@ -260,6 +277,12 @@ export function ContactSection() {
 
               <a
                 href={`mailto:${SITE.email}`}
+                onClick={() =>
+                  trackGaEvent("contact_click", {
+                    contact_type: "email",
+                    location: "contact_section",
+                  })
+                }
                 className="inline-flex items-center gap-2 text-xs tracking-[0.08em] text-white/65 hover:text-[#f2c977] transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#d4a24c]" />

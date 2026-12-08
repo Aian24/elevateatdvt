@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { buildSubpageJsonLd } from "@/data/pages";
+import { buildSocialMetadata, buildSubpageJsonLd } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageShell } from "@/components/SubpageShell";
+import { ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
   title: "Jet-A Fuel & Handling at KDVT",
@@ -17,19 +18,13 @@ export const metadata: Metadata = {
       "x-default": "/fuel-handling/",
     },
   },
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Jet-A Fuel & Handling at KDVT | Elevate at DVT",
     description:
       "Competitive on-site Jet-A, priority runway access, and full-service line handling for Elevate members at Phoenix Deer Valley Airport (KDVT).",
     url: "/fuel-handling/",
-    images: [{ url: "/assets/exterior-facade.jpg" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Jet-A Fuel & Handling at KDVT | Elevate at DVT",
-    description:
-      "Competitive on-site Jet-A, priority runway access, and full-service line handling for Elevate members at Phoenix Deer Valley Airport (KDVT).",
-  },
+    alt: "Jet-A fuel and priority aircraft handling at Elevate at DVT",
+  }),
 };
 
 const HANDLING_POINTS = [
@@ -61,109 +56,121 @@ export default function FuelHandlingPage() {
         lede="Transparent fuel pricing and expedited handling built around your schedule at KDVT."
         breadcrumb="Fuel & Handling"
       >
-        <section className="space-y-4">
-          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
-            Fuel and handling at Elevate
-          </h2>
-          <p className="font-light text-base leading-relaxed text-white/78">
-            Elevate supports members with on-site Jet-A access and full-service
-            line handling at Deer Valley Airport. The goal is simple: aircraft
-            staged, fueled, and ready with minimal wait and no surprises.
-          </p>
-        </section>
+        <ScrollReveal>
+          <section className="space-y-4">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Fuel and handling at Elevate
+            </h2>
+            <p className="font-light text-base leading-relaxed text-white/78">
+              Elevate supports members with on-site Jet-A access and full-service
+              line handling at Deer Valley Airport. The goal is simple: aircraft
+              staged, fueled, and ready with minimal wait and no surprises.
+            </p>
+          </section>
+        </ScrollReveal>
 
-        <section className="space-y-4">
-          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
-            Competitive Jet-A pricing
-          </h2>
-          <p className="font-light text-base leading-relaxed text-white/78">
-            A large Jet-A farm supports transparent, tiered fuel pricing. Members
-            can plan costs clearly — every gallon accounted for, with
-            competitive rates designed to stay below preferred pricing models
-            where available.
-          </p>
-        </section>
+        <ScrollReveal>
+          <section className="space-y-4">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Competitive Jet-A pricing
+            </h2>
+            <p className="font-light text-base leading-relaxed text-white/78">
+              A large Jet-A farm supports transparent, tiered fuel pricing. Members
+              can plan costs clearly — every gallon accounted for, with
+              competitive rates designed to stay below preferred pricing models
+              where available.
+            </p>
+          </section>
+        </ScrollReveal>
 
-        <section className="space-y-5">
-          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
-            Priority runway access &amp; expedited handling
-          </h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
-            {HANDLING_POINTS.map((point) => (
-              <li
-                key={point}
-                className="flex items-start gap-3 p-4 rounded-sm border border-white/15 bg-[#11100d]"
+        <ScrollReveal>
+          <section className="space-y-5">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Priority runway access &amp; expedited handling
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+              {HANDLING_POINTS.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-3 p-4 rounded-sm border border-white/15 bg-[#11100d]"
+                >
+                  <Check className="w-4 h-4 text-[#d4a24c] mt-0.5 shrink-0" />
+                  <span className="text-sm font-light leading-relaxed text-white/85">
+                    {point}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section className="space-y-4">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Full-service support
+            </h2>
+            <p className="font-light text-base leading-relaxed text-white/78">
+              From arrival through departure, Elevate’s operations team focuses on
+              schedule integrity. Whether you are turning quickly or overnighting,
+              handling is built around discretion and precision.
+            </p>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section className="space-y-4">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Fuel farm and capacity
+            </h2>
+            <p className="font-light text-base leading-relaxed text-white/78">
+              Elevate maintains a large on-site Jet-A fuel farm, allowing members
+              to fuel without relying on third-party tanker schedules. This means
+              faster turnarounds and consistent availability, even during peak
+              travel periods like holidays and major events in Scottsdale and
+              Phoenix.
+            </p>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section className="space-y-4">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Talk with Operations
+            </h2>
+            <p className="font-light text-base leading-relaxed text-white/78">
+              For fuel expectations, hangar movement, or handling notes for an
+              upcoming trip, contact {SITE.operationsLead} at{" "}
+              <a
+                href={SITE.phoneHref}
+                className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
-                <Check className="w-4 h-4 text-[#d4a24c] mt-0.5 shrink-0" />
-                <span className="text-sm font-light leading-relaxed text-white/85">
-                  {point}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
-            Full-service support
-          </h2>
-          <p className="font-light text-base leading-relaxed text-white/78">
-            From arrival through departure, Elevate’s operations team focuses on
-            schedule integrity. Whether you are turning quickly or overnighting,
-            handling is built around discretion and precision.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
-            Fuel farm and capacity
-          </h2>
-          <p className="font-light text-base leading-relaxed text-white/78">
-            Elevate maintains a large on-site Jet-A fuel farm, allowing members
-            to fuel without relying on third-party tanker schedules. This means
-            faster turnarounds and consistent availability, even during peak
-            travel periods like holidays and major events in Scottsdale and
-            Phoenix.
-          </p>
-        </section>
-
-        <section className="space-y-4">
-          <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
-            Talk with Operations
-          </h2>
-          <p className="font-light text-base leading-relaxed text-white/78">
-            For fuel expectations, hangar movement, or handling notes for an
-            upcoming trip, contact {SITE.operationsLead} at{" "}
-            <a
-              href={SITE.phoneHref}
-              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
-            >
-              {SITE.phoneDashed}
-            </a>{" "}
-            or{" "}
-            <Link
-              href="/#contact"
-              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
-            >
-              submit a request
-            </Link>
-            . You can also learn more about the{" "}
-            <Link
-              href="/facility/"
-              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
-            >
-              facility
-            </Link>{" "}
-            or explore{" "}
-            <Link
-              href="/membership/"
-              className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
-            >
-              membership options
-            </Link>
-            .
-          </p>
-        </section>
+                {SITE.phoneDashed}
+              </a>{" "}
+              or{" "}
+              <Link
+                href="/#contact"
+                className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+              >
+                submit a request
+              </Link>
+              . You can also learn more about the{" "}
+              <Link
+                href="/facility/"
+                className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+              >
+                facility
+              </Link>{" "}
+              or explore{" "}
+              <Link
+                href="/membership/"
+                className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+              >
+                membership options
+              </Link>
+              .
+            </p>
+          </section>
+        </ScrollReveal>
       </SubpageShell>
     </>
   );

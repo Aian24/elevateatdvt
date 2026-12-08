@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
 import { RELATED_PAGES } from "@/data/pages";
+import { TrackedAnchor } from "./TrackedAnchor";
 
 export function Footer() {
   return (
@@ -17,12 +18,13 @@ export function Footer() {
           </div>
           <p className="text-xs tracking-[0.08em] text-white/60">
             {SITE.address.full} ·{" "}
-            <a
+            <TrackedAnchor
               href={SITE.phoneHref}
+              eventParams={{ contact_type: "phone", location: "footer" }}
               className="text-white/85 hover:text-[#d4a24c] transition-colors"
             >
               {SITE.phoneDashed}
-            </a>{" "}
+            </TrackedAnchor>{" "}
             · Deer Valley Airport ({SITE.address.icao})
           </p>
         </div>
