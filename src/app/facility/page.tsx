@@ -5,6 +5,7 @@ import { buildSocialMetadata, buildSubpageJsonLd } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageShell } from "@/components/SubpageShell";
+import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ScrollParallax, ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
@@ -111,11 +112,10 @@ export default function FacilityPage() {
                 {FACILITY_SPACES.map((space, idx) => (
                   <div
                     key={space.name}
-                    className={`group rounded-sm border border-white/15 bg-[#11100d] overflow-hidden hover:border-[#d4a24c]/55 transition-colors ${
-                      idx === FACILITY_SPACES.length - 1
+                    className={`group rounded-sm border border-white/15 bg-[#11100d] overflow-hidden hover:border-[#d4a24c]/55 transition-colors ${idx === FACILITY_SPACES.length - 1
                         ? "sm:col-span-2 sm:max-w-lg sm:mx-auto sm:w-full"
                         : ""
-                    }`}
+                      }`}
                   >
                     <div className="relative aspect-[16/9] overflow-hidden bg-[#080807]">
                       <Image
@@ -219,12 +219,14 @@ export default function FacilityPage() {
                 request access
               </Link>{" "}
               or call Operations at{" "}
-              <a
+              <TrackedAnchor
                 href={SITE.phoneHref}
+                eventName="contact_click"
+                eventParams={{ method: "phone", location: "facility_body" }}
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 {SITE.phoneDashed}
-              </a>
+              </TrackedAnchor>
               .
             </p>
           </section>

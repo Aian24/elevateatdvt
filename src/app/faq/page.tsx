@@ -4,6 +4,7 @@ import { buildFaqJsonLd, buildSocialMetadata, FAQ_ITEMS } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageShell } from "@/components/SubpageShell";
+import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ScrollReveal } from "@/components/AirplaneAnimations";
 
@@ -57,12 +58,14 @@ export default function FaqPage() {
                 Request access
               </Link>{" "}
               or call{" "}
-              <a
+              <TrackedAnchor
                 href={SITE.phoneHref}
+                eventName="contact_click"
+                eventParams={{ method: "phone", location: "faq_body" }}
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 {SITE.phoneDashed}
-              </a>
+              </TrackedAnchor>
               .
             </p>
           </section>

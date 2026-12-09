@@ -5,6 +5,7 @@ import { buildSocialMetadata, buildSubpageJsonLd } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageShell } from "@/components/SubpageShell";
+import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
@@ -162,19 +163,23 @@ export default function MembershipPage() {
                 Request membership access
               </Link>
               , email{" "}
-              <a
+              <TrackedAnchor
                 href={`mailto:${SITE.email}`}
+                eventName="contact_click"
+                eventParams={{ method: "email", location: "membership_body" }}
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 {SITE.email}
-              </a>
+              </TrackedAnchor>
               , or call{" "}
-              <a
+              <TrackedAnchor
                 href={SITE.phoneHref}
+                eventName="contact_click"
+                eventParams={{ method: "phone", location: "membership_body" }}
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 {SITE.phoneDashed}
-              </a>
+              </TrackedAnchor>
               .
             </p>
           </section>

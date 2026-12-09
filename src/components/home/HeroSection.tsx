@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play, Phone } from "lucide-react";
 import { SITE } from "@/data/site";
+import { TrackedAnchor } from "@/components/TrackedAnchor";
 import {
   HeroFlightPath,
   JetIcon,
@@ -62,7 +63,7 @@ export function HeroSection() {
         if (cancelled || userPausedRef.current) return;
         v.currentTime = 0;
         const p = v.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
+        if (p && typeof p.catch === "function") p.catch(() => { });
         setVideoReady(true);
       }, 6500);
     };
@@ -128,9 +129,8 @@ export function HeroSection() {
           preload="none"
           disablePictureInPicture
           aria-label="Elevate hangar ambience video"
-          className={`absolute inset-0 w-full h-full object-cover object-center scale-105 transition-opacity duration-1000 ${
-            videoReady ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 w-full h-full object-cover object-center scale-105 transition-opacity duration-1000 ${videoReady ? "opacity-100" : "opacity-0"
+            }`}
         />
         <Image
           src="/assets/hero-lcp.webp"
@@ -138,9 +138,8 @@ export function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className={`object-cover object-center transition-opacity duration-700 ${
-            videoReady ? "opacity-0 pointer-events-none" : "opacity-100"
-          }`}
+          className={`object-cover object-center transition-opacity duration-700 ${videoReady ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#080807]/70 via-[#080807]/25 to-[#080807]" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/90 via-[#080807]/45 to-transparent" />
@@ -186,13 +185,15 @@ export function HeroSection() {
               />
             </Link>
 
-            <a
+            <TrackedAnchor
               href={SITE.phoneHref}
+              eventName="contact_click"
+              eventParams={{ method: "phone", location: "hero" }}
               className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.16em] text-white/85 hover:text-[#f2c977] border border-white/25 hover:border-[#d4a24c] px-6 py-4 rounded-sm backdrop-blur-sm bg-[#080807]/45 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#d4a24c]" />
               <span>Or call {SITE.phoneDisplay}</span>
-            </a>
+            </TrackedAnchor>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">

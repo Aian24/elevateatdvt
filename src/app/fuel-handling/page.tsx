@@ -5,6 +5,7 @@ import { buildSocialMetadata, buildSubpageJsonLd } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { JsonLd } from "@/components/JsonLd";
 import { SubpageShell } from "@/components/SubpageShell";
+import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
@@ -140,12 +141,14 @@ export default function FuelHandlingPage() {
             <p className="font-light text-base leading-relaxed text-white/78">
               For fuel expectations, hangar movement, or handling notes for an
               upcoming trip, contact {SITE.operationsLead} at{" "}
-              <a
+              <TrackedAnchor
                 href={SITE.phoneHref}
+                eventName="contact_click"
+                eventParams={{ method: "phone", location: "fuel_handling_body" }}
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 {SITE.phoneDashed}
-              </a>{" "}
+              </TrackedAnchor>{" "}
               or{" "}
               <Link
                 href="/#contact"

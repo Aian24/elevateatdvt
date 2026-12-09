@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import { NAV_ITEMS, SITE } from "@/data/site";
+import { TrackedAnchor } from "@/components/TrackedAnchor";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -61,7 +62,7 @@ export function Navbar() {
             : "bg-gradient-to-b from-[#080807]/85 to-transparent border-transparent py-5"
         }`}
       >
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-24 flex items-center justify-between gap-4">
+        <div className="w-full px-6 sm:px-8 lg:px-10 xl:px-16 2xl:px-24 flex items-center justify-between gap-3 lg:gap-4">
           {/* Architectural Building-Inspired Brand Logo */}
           <Link
             href="/"
@@ -69,18 +70,18 @@ export function Navbar() {
             aria-label="Elevate at DVT home"
           >
             <Image
-              src="/assets/navbar-logo.png"
+              src="/assets/navbar-logo.webp"
               alt="Elevate at DVT"
-              width={720}
-              height={216}
+              width={400}
+              height={120}
               priority
-              className="h-9 sm:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
+              className="h-8 sm:h-9 xl:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
             />
           </Link>
 
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-8"
+            className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-8"
           >
             {NAV_ITEMS.map((item) => {
               const active = isNavItemActive(item.href, item.isHomeAnchor);
@@ -89,7 +90,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-1.5 text-[11px] uppercase tracking-[0.24em] transition-colors ${
+                  className={`relative py-1.5 whitespace-nowrap text-[10.5px] xl:text-[11px] uppercase tracking-[0.14em] xl:tracking-[0.2em] 2xl:tracking-[0.24em] transition-colors ${
                     active
                       ? "text-[#f2c977] font-semibold"
                       : "text-white/75 hover:text-[#f2c977] font-normal"
@@ -108,19 +109,21 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-4 sm:gap-6">
-            <a
+          <div className="flex items-center gap-3 lg:gap-4 xl:gap-6 shrink-0">
+            <TrackedAnchor
               href={SITE.phoneHref}
-              className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-white/80 hover:text-[#f2c977] transition-colors"
+              eventName="contact_click"
+              eventParams={{ method: "phone", location: "navbar_desktop" }}
+              className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap shrink-0 font-mono text-[11px] tracking-[0.1em] xl:tracking-[0.14em] text-white/80 hover:text-[#f2c977] transition-colors"
               aria-label={`Call ${SITE.phoneDashed}`}
             >
-              <Phone className="w-3.5 h-3.5 text-[#d4a24c]" />
+              <Phone className="w-3.5 h-3.5 text-[#d4a24c] shrink-0" />
               <span>{SITE.phoneDisplay}</span>
-            </a>
+            </TrackedAnchor>
 
             <Link
               href="/#contact"
-              className={`hidden sm:inline-flex items-center justify-center text-[11px] font-semibold uppercase tracking-[0.2em] px-5 py-2.5 rounded-sm transition-all ${
+              className={`hidden sm:inline-flex items-center justify-center whitespace-nowrap shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] xl:tracking-[0.2em] px-4 xl:px-5 py-2.5 rounded-sm transition-all ${
                 isHome && activeSection === "contact"
                   ? "bg-[#f2c977] text-[#080807] ring-2 ring-[#d4a24c]/60 shadow-[0_0_20px_rgba(212,162,76,0.45)]"
                   : "bg-[#d4a24c] hover:bg-[#f2c977] text-[#080807]"
@@ -134,7 +137,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="lg:hidden p-2 text-white/85 hover:text-[#d4a24c] border border-white/15 rounded-sm cursor-pointer"
+              className="lg:hidden p-2 text-white/85 hover:text-[#d4a24c] border border-white/15 rounded-sm cursor-pointer shrink-0"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -176,14 +179,16 @@ export function Navbar() {
                 );
               })}
               <div className="pt-2 flex flex-col gap-3">
-                <a
+                <TrackedAnchor
                   href={SITE.phoneHref}
+                  eventName="contact_click"
+                  eventParams={{ method: "phone", location: "navbar_mobile" }}
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#d4a24c]"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>{SITE.phoneDisplay}</span>
-                </a>
+                </TrackedAnchor>
                 <Link
                   href="/#contact"
                   onClick={() => setMobileOpen(false)}
