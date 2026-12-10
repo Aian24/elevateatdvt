@@ -72,12 +72,37 @@ export function HeroSection() {
     v.addEventListener("canplay", onReady);
     v.addEventListener("ended", onEnded);
 
-    const idleTimer = setTimeout(loadAndPlay, 800);
+    let idleTimer: ReturnType<typeof setTimeout> | null = null;
+    const interactionEvents = [
+      "pointerdown",
+      "scroll",
+      "keydown",
+      "touchstart",
+    ] as const;
+
+    const triggerOnce = () => {
+      if (idleTimer) {
+        clearTimeout(idleTimer);
+        idleTimer = null;
+      }
+      for (const evt of interactionEvents) {
+        window.removeEventListener(evt, triggerOnce);
+      }
+      loadAndPlay();
+    };
+
+    for (const evt of interactionEvents) {
+      window.addEventListener(evt, triggerOnce, { once: true, passive: true });
+    }
+    idleTimer = setTimeout(triggerOnce, 4500);
 
     return () => {
       cancelled = true;
-      clearTimeout(idleTimer);
+      if (idleTimer) clearTimeout(idleTimer);
       if (holdTimer) clearTimeout(holdTimer);
+      for (const evt of interactionEvents) {
+        window.removeEventListener(evt, triggerOnce);
+      }
       v.removeEventListener("loadeddata", onReady);
       v.removeEventListener("canplay", onReady);
       v.removeEventListener("ended", onEnded);
@@ -137,7 +162,8 @@ export function HeroSection() {
           alt="Elevate at DVT private hangar lounge interior at Deer Valley Airport"
           fill
           priority
-          sizes="100vw"
+          fetchPriority="high"
+          sizes="(max-width: 1280px) 100vw, 1280px"
           className={`object-cover object-center transition-opacity duration-700 ${videoReady ? "opacity-0 pointer-events-none" : "opacity-100"
             }`}
         />
@@ -148,14 +174,9 @@ export function HeroSection() {
       {/* Animated GIF-style flying airplane & contrail across hero sky */}
       <HeroFlightPath className="absolute inset-x-0 top-14 sm:top-20 h-72 z-[2] opacity-95" />
 
-      {/* Wide Content with Left/Right Margins */}
+      {/* Wide Content with Left/Right Margins — immediately visible at SSR for fast LCP */}
       <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-24 pt-28 pb-24">
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-4xl"
-        >
+        <div className="max-w-4xl">
           <div className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.34em] text-[#d4a24c] mb-6">
             <span className="w-8 h-px bg-[#d4a24c]" />
             <span>{SITE.address.airpark}</span>
@@ -203,7 +224,7 @@ export function HeroSection() {
             <span className="text-[#d4a24c]">·</span>
             <span>Full Service</span>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Video pause/play control */}
