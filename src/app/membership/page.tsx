@@ -43,10 +43,11 @@ export default function MembershipPage() {
     pageName: "Private Hangar Membership at Elevate DVT",
     breadcrumbName: "Membership",
     description:
-      "Invitation-based private hangar membership at Deer Valley Airport.",
+      "Invitation-based private hangar membership at Phoenix Deer Valley Airport (KDVT) for based and transient aircraft.",
     serviceName: "Private Hangar Membership",
     serviceDescription:
       "Invitation-based hangar membership with dedicated access, priority handling, and refined amenities.",
+    primaryImagePath: "/assets/scene-05-hangar.webp",
   });
 
   return (
@@ -133,6 +134,32 @@ export default function MembershipPage() {
         </ScrollReveal>
 
         <ScrollReveal>
+          <section className="space-y-5">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Based hangar &amp; seasonal transient options
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+              <div className="p-5 rounded-sm border border-white/15 bg-[#11100d] space-y-2">
+                <h3 className="font-serif text-xl text-white">
+                  Based aircraft owners
+                </h3>
+                <p className="text-sm font-light leading-relaxed text-white/75">
+                  Dedicated private hangar storage in North Phoenix ({SITE.address.zip}) with consistent line service, priority runway access culture, and full lounge and boardroom privileges for principals and flight crews.
+                </p>
+              </div>
+              <div className="p-5 rounded-sm border border-white/15 bg-[#11100d] space-y-2">
+                <h3 className="font-serif text-xl text-white">
+                  Seasonal &amp; transient stays
+                </h3>
+                <p className="text-sm font-light leading-relaxed text-white/75">
+                  Overnight and winter seasonal hangar accommodations for visiting jet and turboprop operators flying into Phoenix and Scottsdale, complete with cars-to-the-wing arrivals and on-site Jet-A.
+                </p>
+              </div>
+            </div>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
           <section className="space-y-4">
             <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
               What sets Elevate apart from a traditional FBO
@@ -157,7 +184,7 @@ export default function MembershipPage() {
             </p>
             <p className="font-light text-base leading-relaxed text-white/78">
               <Link
-                href="/#contact"
+                href="#inquire"
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 Request membership access

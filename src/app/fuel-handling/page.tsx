@@ -41,10 +41,11 @@ export default function FuelHandlingPage() {
     pageName: "Jet-A Fuel and Handling at Elevate DVT",
     breadcrumbName: "Fuel & Handling",
     description:
-      "Competitive Jet-A fuel, priority runway access, and full-service handling at KDVT.",
+      "Competitive on-site Jet-A fuel, priority runway access, and full-service aircraft handling at Phoenix Deer Valley Airport (KDVT).",
     serviceName: "Jet-A Fuel & Priority Handling",
     serviceDescription:
       "On-site Jet-A with competitive pricing and full-service line handling at Deer Valley Airport.",
+    primaryImagePath: "/assets/scene-02-runway.webp",
   });
 
   return (
@@ -136,6 +137,20 @@ export default function FuelHandlingPage() {
         <ScrollReveal>
           <section className="space-y-4">
             <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Built for chief pilots, crews &amp; quick turns
+            </h2>
+            <p className="font-light text-base leading-relaxed text-white/78">
+              Whether repositioning between Scottsdale, Aspen, Van Nuys, or Los
+              Cabos, flight departments can coordinate fuel uplift, ramp vehicle
+              transfers, and aircraft staging directly ahead of arrival so crew
+              duty time and departure windows stay protected.
+            </p>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section className="space-y-4">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
               Talk with Operations
             </h2>
             <p className="font-light text-base leading-relaxed text-white/78">
@@ -151,7 +166,7 @@ export default function FuelHandlingPage() {
               </TrackedAnchor>{" "}
               or{" "}
               <Link
-                href="/#contact"
+                href="#inquire"
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 submit a request

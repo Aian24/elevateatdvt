@@ -117,6 +117,43 @@ export const FAQ_ITEMS: FaqItem[] = [
     schemaAnswer:
       "Yes. Crews have access to the lounge, café, and coordination with Operations for staging, fuel, and ground transport.",
   },
+  {
+    question: "How close is Elevate at DVT to Scottsdale and Paradise Valley?",
+    answer:
+      "Located in the Northwest Airpark at 22644 N 17th Ave, Phoenix, AZ 85027, Elevate connects quickly via Loop 101 and I-17 to Scottsdale, North Phoenix, and Paradise Valley.",
+    schemaAnswer:
+      "Located in the Northwest Airpark at 22644 N 17th Ave, Phoenix, AZ 85027, Elevate connects quickly via Loop 101 and I-17 to Scottsdale, North Phoenix, and Paradise Valley.",
+  },
+  {
+    question: "Why choose Deer Valley Airport (KDVT) over Scottsdale (KSDL) or Sky Harbor?",
+    answer:
+      "Deer Valley offers two parallel runways, responsive tower operations, and fewer commercial delays. Inside the Northwest Airpark, Elevate members also avoid crowded FBO lobbies and busy public ramps.",
+    schemaAnswer:
+      "Deer Valley offers two parallel runways, responsive tower operations, and fewer commercial delays, while Elevate members avoid crowded FBO lobbies and busy public ramps.",
+  },
+  {
+    question: "Can visiting flight departments book transient hangar space and Jet-A together?",
+    answer:
+      "Yes. Visiting corporate flight departments and operators can coordinate transient hangar stays, on-site Jet-A fueling, and quick-turn staging directly with Operations before arrival.",
+    schemaAnswer:
+      "Yes. Visiting corporate flight departments and operators can coordinate transient hangar stays, on-site Jet-A fueling, and quick-turn staging directly with Operations.",
+    links: [{ label: "Fuel & Handling", href: "/fuel-handling/" }],
+  },
+  {
+    question: "How do pilots coordinate fuel orders and cars-to-the-wing arrivals?",
+    answer:
+      "Flight crews coordinate directly with Operations Lead Jonathan Tribble by phone at 480-251-5537 or by email at jonathant@elevateatdvt.com for pre-staged aircraft, Jet-A uplift, and ramp vehicle access.",
+    schemaAnswer:
+      "Flight crews coordinate directly with Operations Lead Jonathan Tribble at 480-251-5537 or jonathant@elevateatdvt.com for pre-staged aircraft, Jet-A uplift, and ramp vehicle access.",
+  },
+  {
+    question: "Can I schedule a private hangar tour before applying for membership?",
+    answer:
+      "Yes. Private facility tours are scheduled by appointment so you can walk the reception, lounge, boardroom, and hangar bays and confirm aircraft fit in person.",
+    schemaAnswer:
+      "Yes. Private facility tours are scheduled by appointment through the Request Access form or by calling 480-251-5537.",
+    links: [{ label: "Request a tour", href: "#inquire" }],
+  },
 ];
 
 export const RELATED_PAGES = [
@@ -135,9 +172,14 @@ export function buildSubpageJsonLd(opts: {
   description?: string;
   serviceName?: string;
   serviceDescription?: string;
+  primaryImagePath?: string;
 }) {
   const base = "https://elevateatdvt.com";
   const pageUrl = `${base}${opts.path}`;
+  const imagePath = opts.primaryImagePath || OG_IMAGE_DEFAULT.url;
+  const imageUrl = imagePath.startsWith("http")
+    ? imagePath
+    : `${base}${imagePath}`;
   const graph: Record<string, unknown>[] = [
     {
       "@type": "WebPage",
@@ -146,9 +188,21 @@ export function buildSubpageJsonLd(opts: {
       url: pageUrl,
       isPartOf: { "@id": `${base}/#website` },
       about: { "@id": `${base}/#localbusiness` },
+      primaryImageOfPage: { "@id": `${pageUrl}#primaryimage` },
       ...(opts.description ? { description: opts.description } : {}),
       inLanguage: "en-US",
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      potentialAction: {
+        "@type": "CommunicateAction",
+        target: `${pageUrl}#inquire`,
+        name: "Request access or speak with Operations",
+      },
+    },
+    {
+      "@type": "ImageObject",
+      "@id": `${pageUrl}#primaryimage`,
+      url: imageUrl,
+      contentUrl: imageUrl,
     },
     {
       "@type": "BreadcrumbList",

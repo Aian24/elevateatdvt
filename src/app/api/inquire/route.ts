@@ -9,6 +9,9 @@ interface InquirePayload {
   email?: string;
   phone?: string;
   notes?: string;
+  interest?: string;
+  source_page?: string;
+  landing_page?: string;
   company_url?: string;
   form_started?: number;
 }
@@ -153,6 +156,9 @@ export async function POST(req: Request) {
     const email = sanitizeField(body.email);
     const phone = sanitizeField(body.phone);
     const notes = String(body.notes || "").trim();
+    const interest = sanitizeField(body.interest).slice(0, 100);
+    const sourcePage = sanitizeField(body.source_page).slice(0, 160);
+    const landingPage = sanitizeField(body.landing_page).slice(0, 220);
     const honeypot = String(body.company_url || "").trim();
     const started = Number(body.form_started || 0);
 
@@ -284,7 +290,9 @@ export async function POST(req: Request) {
       `${nowIso}\t${name}\t${email}\t${phone}\t${sanitizeField(notes)}\t${ip}`
     );
 
-    const subject = `Elevate inquiry from ${name}`;
+    const subject = interest
+      ? `Elevate inquiry (${interest}) from ${name}`
+      : `Elevate inquiry from ${name}`;
     const mailBody = [
       "New Elevate at DVT inquiry",
       "=========================",
@@ -292,6 +300,11 @@ export async function POST(req: Request) {
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${phone || "Not provided"}`,
+      ...(interest ? [`Interest: ${interest}`] : []),
+      ...(sourcePage ? [`Submitted From: ${sourcePage}`] : []),
+      ...(landingPage && landingPage !== sourcePage
+        ? [`First Landing Page: ${landingPage}`]
+        : []),
       `IP: ${ip}`,
       `Time: ${nowIso}`,
       "",

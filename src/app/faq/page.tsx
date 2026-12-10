@@ -52,7 +52,7 @@ export default function FaqPage() {
               Speak with Operations for hangar availability, aircraft fit, or trip
               support.{" "}
               <Link
-                href="/#contact"
+                href="#inquire"
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 Request access

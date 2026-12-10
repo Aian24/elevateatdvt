@@ -66,9 +66,12 @@ export default function FacilityPage() {
     path: "/facility/",
     pageName: "Private Hangar Facility at Deer Valley Airport",
     breadcrumbName: "Facility",
+    description:
+      "Private hangar bays, members lounge, boardroom, café, and discreet aviation facility at Phoenix Deer Valley Airport (KDVT).",
     serviceName: "Private Hangar Facility",
     serviceDescription:
       "Lounge, boardroom, secure hangar space, and discreet aviation amenities at Deer Valley Airport.",
+    primaryImagePath: "/assets/exterior-facade.webp",
   });
 
   return (
@@ -113,14 +116,14 @@ export default function FacilityPage() {
                   <div
                     key={space.name}
                     className={`group rounded-sm border border-white/15 bg-[#11100d] overflow-hidden hover:border-[#d4a24c]/55 transition-colors ${idx === FACILITY_SPACES.length - 1
-                        ? "sm:col-span-2 sm:max-w-lg sm:mx-auto sm:w-full"
-                        : ""
+                      ? "sm:col-span-2 sm:max-w-lg sm:mx-auto sm:w-full"
+                      : ""
                       }`}
                   >
                     <div className="relative aspect-[16/9] overflow-hidden bg-[#080807]">
                       <Image
                         src={space.img}
-                        alt={`${space.name} at Elevate at DVT`}
+                        alt={`${space.name} inside Elevate at DVT private hangar facility at Phoenix Deer Valley Airport (KDVT)`}
                         fill
                         sizes="(max-width: 640px) 100vw, 480px"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -173,6 +176,21 @@ export default function FacilityPage() {
         <ScrollReveal>
           <section className="space-y-4">
             <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+              Serving Scottsdale, Paradise Valley &amp; North Phoenix
+            </h2>
+            <p className="font-light text-base leading-relaxed text-white/78">
+              Positioned at {SITE.address.full} in the Northwest Airpark, Elevate
+              gives Phoenix, Scottsdale, and Paradise Valley aircraft owners a
+              private home base minutes from Loop 101 and I-17 — without the ramp
+              saturation or counter queues often encountered at busier Valley
+              fields.
+            </p>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section className="space-y-4">
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
               Hangar specifications
             </h2>
             <p className="font-light text-base leading-relaxed text-white/78">
@@ -213,7 +231,7 @@ export default function FacilityPage() {
               is private and by invitation. To tour availability or discuss hangar
               fit,{" "}
               <Link
-                href="/#contact"
+                href="#inquire"
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 request access

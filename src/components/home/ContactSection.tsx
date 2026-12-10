@@ -1,103 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone, Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { SITE, TRUST_CHIPS } from "@/data/site";
 import { RELATED_PAGES } from "@/data/pages";
 import { trackGaEvent } from "@/lib/analytics";
+import { RequestAccessForm } from "@/components/RequestAccessForm";
 import {
-  JetIcon,
   ScrollParallax,
   ScrollReveal,
   SectionFlybyJets,
 } from "@/components/AirplaneAnimations";
 
 export function ContactSection() {
-  const startedAtRef = useRef<number>(0);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [notes, setNotes] = useState("");
-  const [honeypot, setHoneypot] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">(
-    "idle"
-  );
-  const [feedback, setFeedback] = useState("");
-
-  useEffect(() => {
-    startedAtRef.current = Math.floor(Date.now() / 1000);
-  }, []);
-
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim()) {
-      setStatus("err");
-      setFeedback("Please add your name and email.");
-      return;
-    }
-
-    setStatus("sending");
-    setFeedback("Sending…");
-
-    try {
-      const payload = JSON.stringify({
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        notes: notes.trim(),
-        company_url: honeypot,
-        form_started: startedAtRef.current,
-      });
-
-      let res = await fetch("/api/inquire/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: payload,
-      });
-
-      if (res.status === 404 || res.status === 405) {
-        res = await fetch("/inquire.php", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: payload,
-        });
-      }
-
-      const json = (await res.json().catch(() => ({ ok: false }))) as {
-        ok?: boolean;
-        error?: string;
-      };
-      if (!res.ok || !json.ok) {
-        throw new Error(json.error || "Send failed");
-      }
-
-      setStatus("ok");
-      setFeedback("Thank you — our operations team will be in touch.");
-      trackGaEvent("generate_lead", {
-        form_name: "request_access",
-        method: "website_form",
-      });
-      setName("");
-      setEmail("");
-      setPhone("");
-      setNotes("");
-      startedAtRef.current = Math.floor(Date.now() / 1000);
-    } catch {
-      setStatus("err");
-      setFeedback(
-        `Couldn't send just now. Email ${SITE.email} or call ${SITE.phoneDashed}.`
-      );
-    }
-  };
-
   return (
     <section
       id="contact"
@@ -188,124 +104,11 @@ export function ContactSection() {
           </div>
 
           {/* Form */}
-          <form onSubmit={onSubmit} noValidate className="max-w-2xl space-y-4">
-            <div className="sr-only" aria-hidden="true">
-              <label>
-                Company website
-                <input
-                  type="text"
-                  name="company_url"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                />
-              </label>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
-                <span>Name</span>
-                <input
-                  id="inq-name"
-                  name="name"
-                  type="text"
-                  required
-                  maxLength={120}
-                  placeholder="Full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
-                <span>Email</span>
-                <input
-                  id="inq-email"
-                  name="email"
-                  type="email"
-                  required
-                  maxLength={180}
-                  placeholder="you@company.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors"
-                />
-              </label>
-            </div>
-
-            <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
-              <span>Phone</span>
-              <input
-                id="inq-phone"
-                name="phone"
-                type="tel"
-                maxLength={40}
-                placeholder="Optional"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
-              <span>Notes</span>
-              <textarea
-                id="inq-notes"
-                name="notes"
-                maxLength={4000}
-                rows={3}
-                placeholder="Aircraft, timing, or membership questions"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors resize-y"
-              />
-            </label>
-
-            <div className="flex flex-wrap items-center gap-6 pt-1">
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="inline-flex items-center gap-2.5 bg-[#d4a24c] hover:bg-[#f2c977] disabled:opacity-60 text-[#080807] text-xs font-semibold uppercase tracking-[0.22em] px-8 py-4 rounded-sm transition-colors cursor-pointer"
-              >
-                <span>
-                  {status === "sending" ? "Sending…" : "Request access"}
-                </span>
-                <JetIcon className="w-3.5 h-3.5" rotation={45} />
-              </button>
-
-              <a
-                href={`mailto:${SITE.email}`}
-                onClick={() =>
-                  trackGaEvent("contact_click", {
-                    contact_type: "email",
-                    location: "contact_section",
-                  })
-                }
-                className="inline-flex items-center gap-2 text-xs tracking-[0.08em] text-white/65 hover:text-[#f2c977] transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#d4a24c]" />
-                <span>{SITE.email}</span>
-              </a>
-            </div>
-
-            {feedback && (
-              <div
-                aria-live="polite"
-                className={`flex items-center gap-2 text-xs tracking-wide ${status === "ok"
-                    ? "text-[#9dbe88]"
-                    : status === "err"
-                      ? "text-[#e09383]"
-                      : "text-white/65"
-                  }`}
-              >
-                {status === "ok" && <CheckCircle2 className="w-4 h-4 shrink-0" />}
-                {status === "err" && <AlertCircle className="w-4 h-4 shrink-0" />}
-                <span>{feedback}</span>
-              </div>
-            )}
-          </form>
+          <RequestAccessForm
+            defaultInterest="general"
+            sourcePage="/"
+            emailLocation="contact_section"
+          />
 
           <nav
             aria-label="Explore Elevate"

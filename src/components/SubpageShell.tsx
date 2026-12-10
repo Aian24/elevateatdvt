@@ -5,7 +5,6 @@ import { Footer } from "./Footer";
 import {
   AirplaneScrollbar,
   HeroFlightPath,
-  JetIcon,
   ScrollParallax,
   ScrollReveal,
   ScrollToTopJet,
@@ -14,6 +13,8 @@ import {
 } from "./AirplaneAnimations";
 import { RELATED_PAGES } from "@/data/pages";
 import { SITE } from "@/data/site";
+import type { InquiryInterestId } from "@/lib/inquire";
+import { RequestAccessForm } from "./RequestAccessForm";
 import { TrackedAnchor } from "./TrackedAnchor";
 
 interface SubpageShellProps {
@@ -22,7 +23,50 @@ interface SubpageShellProps {
   titleLine2?: string;
   lede: string;
   breadcrumb?: string;
+  sourcePath?: string;
+  defaultInterest?: InquiryInterestId;
   children: React.ReactNode;
+}
+
+function inferSubpageContext(breadcrumb?: string): {
+  sourcePath: string;
+  sourceKey: string;
+  defaultInterest: InquiryInterestId;
+} {
+  const b = (breadcrumb || "").toLowerCase();
+  if (b.includes("facility")) {
+    return {
+      sourcePath: "/facility/",
+      sourceKey: "facility",
+      defaultInterest: "facility",
+    };
+  }
+  if (b.includes("membership")) {
+    return {
+      sourcePath: "/membership/",
+      sourceKey: "membership",
+      defaultInterest: "membership",
+    };
+  }
+  if (b.includes("fuel")) {
+    return {
+      sourcePath: "/fuel-handling/",
+      sourceKey: "fuel_handling",
+      defaultInterest: "fuel",
+    };
+  }
+  if (b.includes("faq")) {
+    return {
+      sourcePath: "/faq/",
+      sourceKey: "faq",
+      defaultInterest: "general",
+    };
+  }
+  return {
+    sourcePath: "/",
+    sourceKey: "subpage",
+    defaultInterest: "general",
+  };
 }
 
 export function SubpageShell({
@@ -30,8 +74,15 @@ export function SubpageShell({
   titleLine2,
   lede,
   breadcrumb,
+  sourcePath,
+  defaultInterest,
   children,
 }: SubpageShellProps) {
+  const inferred = inferSubpageContext(breadcrumb);
+  const resolvedSource = sourcePath || inferred.sourcePath;
+  const resolvedInterest = defaultInterest || inferred.defaultInterest;
+  const locationKey = `${inferred.sourceKey}_cta`;
+
   return (
     <div className="min-h-screen flex flex-col bg-[#080807] text-white">
       <AirplaneScrollbar />
@@ -73,39 +124,60 @@ export function SubpageShell({
             {children}
 
             <ScrollReveal>
-              <div className="mt-14 rounded-sm border border-[#d4a24c]/35 bg-[#11100d] p-7 sm:p-10 flex flex-col items-center text-center gap-6">
+              <section
+                id="inquire"
+                aria-label="Request Access"
+                className="mt-14 rounded-sm border border-[#d4a24c]/35 bg-[#11100d] p-7 sm:p-10 flex flex-col items-center text-center gap-6"
+              >
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#d4a24c] mb-2">
                     Private — By Invitation
                   </p>
-                  <p className="font-serif text-3xl sm:text-4xl font-normal text-white">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white">
                     Speak with Operations at KDVT
-                  </p>
+                  </h2>
                   <p className="text-sm font-light text-white/70 mt-1.5">
                     {SITE.operationsLead} — {SITE.address.full}
                   </p>
                 </div>
+
                 <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
                   <TrackedAnchor
                     href={SITE.phoneHref}
                     eventParams={{
                       contact_type: "phone",
-                      location: "subpage_cta",
+                      method: "phone",
+                      location: locationKey,
                     }}
-                    className="inline-flex items-center gap-2 border border-white/25 hover:border-[#d4a24c] px-5 py-3.5 font-mono text-xs tracking-[0.16em] text-white rounded-sm transition-colors"
+                    className="inline-flex items-center gap-2 border border-white/25 hover:border-[#d4a24c] px-5 py-3 font-mono text-xs tracking-[0.16em] text-white rounded-sm transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#d4a24c]" />
-                    <span>{SITE.phoneDashed}</span>
+                    <span>Call {SITE.phoneDashed}</span>
                   </TrackedAnchor>
-                  <Link
-                    href="/#contact"
-                    className="inline-flex items-center gap-2 bg-[#d4a24c] hover:bg-[#f2c977] text-[#080807] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] rounded-sm transition-colors"
+                  <TrackedAnchor
+                    href={SITE.address.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventParams={{
+                      contact_type: "maps",
+                      method: "maps",
+                      location: locationKey,
+                    }}
+                    className="inline-flex items-center gap-2 border border-white/20 hover:border-[#d4a24c] px-5 py-3 font-mono text-xs tracking-[0.16em] text-white/80 hover:text-[#f2c977] rounded-sm transition-colors"
                   >
-                    <span>Request access</span>
-                    <JetIcon className="w-3.5 h-3.5" rotation={45} />
-                  </Link>
+                    <span>Directions (AZ {SITE.address.zip})</span>
+                  </TrackedAnchor>
                 </div>
-              </div>
+
+                <div className="w-full max-w-xl pt-6 border-t border-white/10">
+                  <RequestAccessForm
+                    defaultInterest={resolvedInterest}
+                    sourcePage={resolvedSource}
+                    emailLocation={locationKey}
+                    className="w-full"
+                  />
+                </div>
+              </section>
             </ScrollReveal>
 
             <ScrollReveal>
