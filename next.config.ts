@@ -14,7 +14,21 @@ const nextConfig: NextConfig = {
           unoptimized: true,
         },
       }
-    : {}),
+    : {
+        async headers() {
+          return [
+            {
+              source: "/assets/:path*",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=31536000, stale-while-revalidate=86400",
+                },
+              ],
+            },
+          ];
+        },
+      }),
   turbopack: {
     ...(isPleskStatic ? { root: path.resolve(__dirname, "..") } : {}),
     rules: {
