@@ -5,7 +5,7 @@ import { TrackedAnchor } from "./TrackedAnchor";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#080807] text-white/60">
+    <footer className="border-t border-white/10 bg-[#080807] text-white/75">
       <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-24 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div className="space-y-2">
           <div className="flex items-baseline gap-2.5">
@@ -16,12 +16,12 @@ export function Footer() {
               {SITE.subLabel}
             </span>
           </div>
-          <p className="text-xs tracking-[0.08em] text-white/60">
+          <p className="text-xs tracking-[0.08em] text-white/72">
             {SITE.address.full} ·{" "}
             <TrackedAnchor
               href={SITE.phoneHref}
               eventParams={{ contact_type: "phone", location: "footer" }}
-              className="text-white/85 hover:text-[#d4a24c] transition-colors"
+              className="text-white/90 underline underline-offset-4 decoration-[#d4a24c]/60 hover:text-[#f2c977] transition-colors"
             >
               {SITE.phoneDashed}
             </TrackedAnchor>{" "}
@@ -37,7 +37,7 @@ export function Footer() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-[11px] uppercase tracking-[0.2em] text-white/65 hover:text-[#d4a24c] transition-colors"
+              className="text-[11px] uppercase tracking-[0.2em] text-white/75 hover:text-[#d4a24c] transition-colors"
             >
               {item.label}
             </Link>

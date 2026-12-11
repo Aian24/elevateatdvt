@@ -9,9 +9,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
-  title: "FAQ — Private Hangar at Deer Valley Airport",
+  title: "FAQ — Private Hangar & Jet-A at Deer Valley Airport",
   description:
-    "Answers about Elevate at DVT membership, location, Jet-A fuel, amenities, and how to request private hangar access at Deer Valley Airport (KDVT).",
+    "15 answers on Elevate at DVT membership, AZ 85027 location, KDVT vs Scottsdale access, Jet-A fuel, aircraft fit, crew support, and tours.",
   alternates: {
     canonical: "/faq/",
     languages: {
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     },
   },
   ...buildSocialMetadata({
-    title: "FAQ — Private Hangar at Deer Valley Airport | Elevate at DVT",
+    title: "FAQ — Private Hangar & Jet-A at Deer Valley Airport | Elevate at DVT",
     description:
-      "Answers about Elevate at DVT membership, location, Jet-A fuel, amenities, and how to request private hangar access at Deer Valley Airport (KDVT).",
+      "15 answers on Elevate at DVT membership, AZ 85027 location, KDVT vs Scottsdale access, Jet-A fuel, aircraft fit, crew support, and tours.",
     url: "/faq/",
     alt: "Frequently asked questions about Elevate at DVT",
   }),

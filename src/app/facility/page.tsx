@@ -9,9 +9,9 @@ import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ScrollParallax, ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
-  title: "Private Hangar Facility at Deer Valley Airport",
+  title: "Private Hangar Facility at Deer Valley Airport (KDVT)",
   description:
-    "Explore Elevate private luxury hangar facility at Deer Valley Airport (KDVT): lounge, boardroom, secure hangar space, and discreet aviation amenities.",
+    "Private luxury hangar bays, lounge, boardroom, and ramp access at Phoenix Deer Valley Airport (KDVT), AZ 85027 — minutes from Scottsdale.",
   alternates: {
     canonical: "/facility/",
     languages: {
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     },
   },
   ...buildSocialMetadata({
-    title: "Private Hangar Facility at Deer Valley Airport | Elevate at DVT",
+    title: "Private Hangar Facility at Deer Valley Airport (KDVT) | Elevate at DVT",
     description:
-      "Explore Elevate private luxury hangar facility at Deer Valley Airport (KDVT): lounge, boardroom, secure hangar space, and discreet aviation amenities.",
+      "Private luxury hangar bays, lounge, boardroom, and ramp access at Phoenix Deer Valley Airport (KDVT), AZ 85027 — minutes from Scottsdale.",
     url: "/facility/",
     alt: "Elevate at DVT private hangar facility at Phoenix Deer Valley Airport",
   }),

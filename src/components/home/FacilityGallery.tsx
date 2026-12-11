@@ -69,7 +69,7 @@ export function FacilityGallery() {
               </p>
               <Link
                 href="/facility/"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-[#d4a24c] hover:text-[#f2c977] transition-colors"
+                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.2em] text-[#d4a24c] hover:text-[#f2c977] underline underline-offset-4 decoration-[#d4a24c]/55 transition-colors"
               >
                 <span>Explore facility details</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -165,7 +165,7 @@ export function FacilityGallery() {
                       <div className="font-serif text-xl text-white truncate mt-0.5">
                         {item.title}
                       </div>
-                      <p className="text-xs font-light text-white/60 line-clamp-1 mt-0.5">
+                      <p className="text-xs font-light text-white/75 line-clamp-1 mt-0.5">
                         {item.description}
                       </p>
                     </div>
@@ -251,7 +251,7 @@ export function FacilityGallery() {
                     {lightboxSpace.description}
                   </p>
                 </div>
-                <span className="font-mono text-xs text-white/50 shrink-0">
+                <span className="font-mono text-xs text-white/70 shrink-0">
                   0{lightboxIdx + 1} / 0{FACILITY_GALLERY.length}
                 </span>
               </div>

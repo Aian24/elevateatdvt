@@ -142,7 +142,7 @@ export function RequestAccessForm({
             placeholder="Full name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors"
+            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors"
           />
         </label>
 
@@ -157,7 +157,7 @@ export function RequestAccessForm({
             placeholder="you@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors"
+            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors"
           />
         </label>
       </div>
@@ -172,7 +172,7 @@ export function RequestAccessForm({
           placeholder="Optional"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors"
+          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors"
         />
       </label>
 
@@ -186,7 +186,7 @@ export function RequestAccessForm({
           placeholder={getInterestPlaceholder(interest)}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/30 outline-none transition-colors resize-y"
+          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors resize-y"
         />
       </label>
 

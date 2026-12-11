@@ -118,7 +118,9 @@ export function RadarSection() {
   const osReduced = useReducedMotion();
   const prefersReduced = hydrated && Boolean(osReduced);
   const scopeRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const sweepRef = useRef<HTMLDivElement | null>(null);
+  const [videoInView, setVideoInView] = useState(false);
   const sweepDegRef = useRef<number>(0);
   const [aircraft, setAircraft] = useState<Aircraft[]>([]);
   const [source, setSource] = useState<string | null>(null);
@@ -186,6 +188,22 @@ export function RadarSection() {
   }, []);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVideoInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!sweepActive) return;
     let rafId = 0;
     let lastTs = performance.now();
@@ -226,7 +244,7 @@ export function RadarSection() {
           const nextLon =
             a.lon +
             (distM * Math.sin((a.track * Math.PI) / 180)) /
-              (111320 * Math.cos((a.lat * Math.PI) / 180));
+            (111320 * Math.cos((a.lat * Math.PI) / 180));
           let dist = haversineNm(DVT.lat, DVT.lon, nextLat, nextLon);
           let bearing = bearingDeg(DVT.lat, DVT.lon, nextLat, nextLon);
           let lat = nextLat;
@@ -337,17 +355,19 @@ export function RadarSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="radar"
       aria-label="Live Airspace"
       className="relative min-h-screen overflow-hidden bg-[#080807] py-20 sm:py-28 flex items-center"
     >
-      {/* Ambient motion video + aerial backdrop */}
-      {hydrated && !prefersReduced && (
+      {/* Ambient motion video + aerial backdrop (deferred until section enters viewport) */}
+      {hydrated && !prefersReduced && videoInView && (
         <video
           autoPlay
           muted
           loop
           playsInline
+          preload="none"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15 scale-105"
         >
@@ -450,21 +470,21 @@ export function RadarSection() {
                 </div>
                 <div className="flex flex-wrap gap-5 font-mono text-xs text-white/85">
                   <div>
-                    <span className="text-white/45 mr-1.5">ALT</span>
+                    <span className="text-white/70 mr-1.5">ALT</span>
                     {fmtAltFull(lockedAircraft)}
                   </div>
                   <div>
-                    <span className="text-white/45 mr-1.5">GS</span>
+                    <span className="text-white/70 mr-1.5">GS</span>
                     {lockedAircraft.gs != null
                       ? `${Math.round(lockedAircraft.gs)} KT`
                       : "—"}
                   </div>
                   <div>
-                    <span className="text-white/45 mr-1.5">HDG</span>
+                    <span className="text-white/70 mr-1.5">HDG</span>
                     {Math.round(lockedAircraft.track)}°
                   </div>
                   <div>
-                    <span className="text-white/45 mr-1.5">DIST</span>
+                    <span className="text-white/70 mr-1.5">DIST</span>
                     {lockedAircraft.dist.toFixed(1)} NM
                   </div>
                 </div>
@@ -483,7 +503,7 @@ export function RadarSection() {
               </span>
             </div>
 
-            <div className="grid grid-cols-5 gap-2 px-4 py-2 border-b border-white/10 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45">
+            <div className="grid grid-cols-5 gap-2 px-4 py-2 border-b border-white/10 font-mono text-[9px] uppercase tracking-[0.18em] text-white/70">
               <span>Callsign</span>
               <span>Type</span>
               <span>Alt</span>
@@ -493,7 +513,7 @@ export function RadarSection() {
 
             <div className="min-h-[192px] divide-y divide-white/5">
               {sortedFlights.length === 0 ? (
-                <div className="py-12 text-center font-mono text-xs tracking-wider text-white/50">
+                <div className="py-12 text-center font-mono text-xs tracking-wider text-white/70">
                   {source == null
                     ? "Acquiring ADS-B returns…"
                     : `No traffic within ${RADAR_RANGE_NM} nm`}
@@ -510,8 +530,8 @@ export function RadarSection() {
                         setSelectedId((prev) => (prev === f.id ? null : f.id))
                       }
                       className={`w-full grid grid-cols-5 gap-2 px-4 py-2.5 text-left font-mono text-xs items-center transition-colors cursor-pointer ${isHighlighted
-                          ? "bg-[#d4a24c]/20"
-                          : "hover:bg-white/[0.04]"
+                        ? "bg-[#d4a24c]/20"
+                        : "hover:bg-white/[0.04]"
                         }`}
                     >
                       <span className="text-[#f2c977] font-semibold truncate">
@@ -531,7 +551,7 @@ export function RadarSection() {
               )}
             </div>
 
-            <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/10 font-mono text-[10px] tracking-[0.12em] text-white/50">
+            <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/10 font-mono text-[10px] tracking-[0.12em] text-white/70">
               <span>
                 SOURCE:{" "}
                 {source == null
@@ -548,7 +568,7 @@ export function RadarSection() {
 
           {/* Interactive Member Destinations */}
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/55 mb-3">
+            <div className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/72 mb-3">
               Where members go{" "}
               <span className="text-[#d4a24c]">
                 {activeCity
@@ -569,8 +589,8 @@ export function RadarSection() {
                       )
                     }
                     className={`text-xs font-normal px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${isActive
-                        ? "border-[#d4a24c] bg-[#d4a24c] text-[#080807] font-medium"
-                        : "border-white/15 text-white/75 hover:border-[#d4a24c]/60 hover:text-[#f2c977]"
+                      ? "border-[#d4a24c] bg-[#d4a24c] text-[#080807] font-medium"
+                      : "border-white/15 text-white/75 hover:border-[#d4a24c]/60 hover:text-[#f2c977]"
                       }`}
                   >
                     {city.name}
@@ -611,8 +631,8 @@ export function RadarSection() {
               type="button"
               onClick={() => setShowLabels((v) => !v)}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm border font-mono text-[10px] uppercase tracking-[0.2em] cursor-pointer transition-colors ${showLabels
-                  ? "border-[#d4a24c]/70 bg-[#d4a24c]/15 text-[#f2c977]"
-                  : "border-white/20 bg-[#11100d] text-white/60"
+                ? "border-[#d4a24c]/70 bg-[#d4a24c]/15 text-[#f2c977]"
+                : "border-white/20 bg-[#11100d] text-white/60"
                 }`}
             >
               <Tag className="w-3 h-3" />
@@ -698,13 +718,13 @@ export function RadarSection() {
             <span className="absolute left-1/2 -top-6 -translate-x-1/2 font-mono text-[11px] font-semibold text-white">
               N
             </span>
-            <span className="absolute left-1/2 -bottom-6 -translate-x-1/2 font-mono text-[11px] text-white/55">
+            <span className="absolute left-1/2 -bottom-6 -translate-x-1/2 font-mono text-[11px] text-white/72">
               S
             </span>
-            <span className="absolute top-1/2 -right-5 -translate-y-1/2 font-mono text-[11px] text-white/55">
+            <span className="absolute top-1/2 -right-5 -translate-y-1/2 font-mono text-[11px] text-white/72">
               E
             </span>
-            <span className="absolute top-1/2 -left-5 -translate-y-1/2 font-mono text-[11px] text-white/55">
+            <span className="absolute top-1/2 -left-5 -translate-y-1/2 font-mono text-[11px] text-white/72">
               W
             </span>
 
@@ -799,13 +819,12 @@ export function RadarSection() {
                   )}
 
                   <span
-                    className={`block transition-transform duration-200 ${
-                      isHighlighted
+                    className={`block transition-transform duration-200 ${isHighlighted
                         ? "scale-125 text-[#f2c977] drop-shadow-[0_0_12px_rgba(242,201,119,0.95)]"
                         : b.onGround
-                        ? "text-[#a97d34]"
-                        : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
-                    }`}
+                          ? "text-[#a97d34]"
+                          : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
+                      }`}
                   >
                     <JetIcon className="w-4 h-4" rotation={b.track} />
                   </span>

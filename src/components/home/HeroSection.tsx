@@ -217,7 +217,7 @@ export function HeroSection() {
             </TrackedAnchor>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/75">
             <span>Priority runway access</span>
             <span className="text-[#d4a24c]">·</span>
             <span>Competitive Fuel Pricing</span>
@@ -252,7 +252,7 @@ export function HeroSection() {
       {/* Scroll cue */}
       <a
         href="#experience"
-        className="absolute left-1/2 -translate-x-1/2 bottom-7 z-20 flex flex-col items-center gap-2 text-white/60 hover:text-[#f2c977] transition-colors"
+        className="absolute left-1/2 -translate-x-1/2 bottom-7 z-20 flex flex-col items-center gap-2 text-white/75 hover:text-[#f2c977] transition-colors"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.3em]">
           Scroll to begin

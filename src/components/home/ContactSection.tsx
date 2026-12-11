@@ -55,7 +55,7 @@ export function ContactSection() {
           {/* Direct Operations & Corrected Address (85027) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-2 border-y border-white/12">
             <div className="py-3">
-              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/50 mb-2">
+              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/70 mb-2">
                 {SITE.operationsRole}
               </div>
               <div className="font-serif text-2xl text-white">
@@ -77,7 +77,7 @@ export function ContactSection() {
             </div>
 
             <div className="py-3">
-              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/50 mb-2">
+              <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/70 mb-2">
                 Find Us
               </div>
               <div className="font-serif text-2xl text-white">
@@ -120,7 +120,7 @@ export function ContactSection() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55 hover:text-[#d4a24c] transition-colors"
+                className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/75 underline underline-offset-4 decoration-white/25 hover:text-[#d4a24c] hover:decoration-[#d4a24c] transition-colors"
               >
                 {item.label}
               </Link>

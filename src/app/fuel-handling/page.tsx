@@ -9,9 +9,9 @@ import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
-  title: "Jet-A Fuel & Handling at KDVT",
+  title: "Jet-A Fuel & Priority Aircraft Handling at KDVT",
   description:
-    "Competitive on-site Jet-A, priority runway access, and full-service line handling for Elevate members at Phoenix Deer Valley Airport (KDVT).",
+    "Competitive on-site Jet-A fuel, priority runway access, and full-service line handling for jets and aircraft at Phoenix Deer Valley Airport (KDVT).",
   alternates: {
     canonical: "/fuel-handling/",
     languages: {
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     },
   },
   ...buildSocialMetadata({
-    title: "Jet-A Fuel & Handling at KDVT | Elevate at DVT",
+    title: "Jet-A Fuel & Priority Aircraft Handling at KDVT | Elevate at DVT",
     description:
-      "Competitive on-site Jet-A, priority runway access, and full-service line handling for Elevate members at Phoenix Deer Valley Airport (KDVT).",
+      "Competitive on-site Jet-A fuel, priority runway access, and full-service line handling for jets and aircraft at Phoenix Deer Valley Airport (KDVT).",
     url: "/fuel-handling/",
     alt: "Jet-A fuel and priority aircraft handling at Elevate at DVT",
   }),

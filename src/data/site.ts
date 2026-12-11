@@ -227,7 +227,7 @@ export function buildHomeJsonLd() {
         url: `${url}/`,
         image: [
           `${url}/assets/og-image.jpg`,
-          `${url}/assets/exterior-facade.jpg`,
+          `${url}/assets/exterior-facade.webp`,
         ],
         logo: {
           "@type": "ImageObject",
@@ -270,6 +270,43 @@ export function buildHomeJsonLd() {
           { "@type": "City", name: "Scottsdale" },
           { "@type": "City", name: "Paradise Valley" },
           { "@type": "State", name: "Arizona" },
+          { "@type": "DefinedRegion", addressCountry: "US", postalCode: "85027" },
+          { "@type": "DefinedRegion", addressCountry: "US", postalCode: "85253" },
+          { "@type": "DefinedRegion", addressCountry: "US", postalCode: "85254" },
+          { "@type": "DefinedRegion", addressCountry: "US", postalCode: "85255" },
+          { "@type": "DefinedRegion", addressCountry: "US", postalCode: "85260" },
+        ],
+        amenityFeature: [
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Private Hangar Space",
+            value: true,
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "On-Site Jet-A Fuel Farm",
+            value: true,
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Priority Runway Access",
+            value: true,
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Private Members' Lounge",
+            value: true,
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Executive Boardroom & Preflight Briefing Room",
+            value: true,
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            name: "Café & Bar",
+            value: true,
+          },
         ],
         hasMap: SITE.address.mapsUrl,
         contactPoint: {

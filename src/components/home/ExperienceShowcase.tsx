@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { EXPERIENCE_PILLARS } from "@/data/site";
 import {
   JetIcon,
@@ -80,83 +81,83 @@ export function ExperienceShowcase() {
           <div className="relative rounded-sm overflow-hidden border border-white/15 bg-[#11100d]">
             {/* Widescreen Visual Stage */}
             <ScrollParallax offset={22}>
-            <div className="relative h-[420px] sm:h-[520px] lg:h-[580px] w-full overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.n}
-                  initial={prefersReduced ? false : { opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={prefersReduced ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={current.img}
-                    alt={current.alt}
-                    fill
-                    sizes="100vw"
-                    className="object-cover"
-                    style={{ objectPosition: current.objPosition }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/95 via-[#080807]/55 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-[#080807]/35" />
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Animated Horizon Jet Silhouette across Stage */}
-              {hydrated && !prefersReduced && (
-                <motion.div
-                  key={`stage-jet-${current.n}`}
-                  className="pointer-events-none absolute top-10 z-10 text-[#f2c977]/80 drop-shadow-[0_0_10px_rgba(212,162,76,0.9)]"
-                  initial={{ left: "-4%", opacity: 0 }}
-                  animate={{ left: "104%", opacity: [0, 1, 1, 0] }}
-                  transition={{ duration: 4.5, ease: "easeInOut" }}
-                >
-                  <JetIcon className="w-4 h-4" rotation={90} />
-                </motion.div>
-              )}
-
-              {/* Left Editorial Overlay Card */}
-              <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-10 lg:p-14 max-w-2xl">
+              <div className="relative h-[420px] sm:h-[520px] lg:h-[580px] w-full overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.n}
-                    initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
-                    transition={{ duration: 0.35 }}
-                    className="space-y-4"
+                    initial={prefersReduced ? false : { opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={prefersReduced ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0"
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-[#d4a24c]">
-                        {current.n}
-                      </span>
-                      <span className="w-6 h-px bg-[#d4a24c]/60" />
-                      <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4a24c]">
-                        {current.kicker}
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif font-normal text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.04]">
-                      {current.titleA}{" "}
-                      <span className="italic text-[#d4a24c]">
-                        {current.titleB}
-                      </span>
-                    </h3>
-
-                    <p className="text-sm sm:text-base font-light leading-relaxed text-white/80">
-                      {current.body}
-                    </p>
-
-                    <div className="pt-1">
-                      <span className="inline-block font-mono text-[10px] uppercase tracking-[0.24em] text-[#f2c977] border border-[#d4a24c]/60 bg-[#080807]/75 px-4 py-1.5 rounded-full">
-                        {current.tag}
-                      </span>
-                    </div>
+                    <Image
+                      src={current.img}
+                      alt={current.alt}
+                      fill
+                      sizes="100vw"
+                      className="object-cover"
+                      style={{ objectPosition: current.objPosition }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/95 via-[#080807]/55 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-[#080807]/35" />
                   </motion.div>
                 </AnimatePresence>
+
+                {/* Animated Horizon Jet Silhouette across Stage */}
+                {hydrated && !prefersReduced && (
+                  <motion.div
+                    key={`stage-jet-${current.n}`}
+                    className="pointer-events-none absolute top-10 z-10 text-[#f2c977]/80 drop-shadow-[0_0_10px_rgba(212,162,76,0.9)]"
+                    initial={{ left: "-4%", opacity: 0 }}
+                    animate={{ left: "104%", opacity: [0, 1, 1, 0] }}
+                    transition={{ duration: 4.5, ease: "easeInOut" }}
+                  >
+                    <JetIcon className="w-4 h-4" rotation={90} />
+                  </motion.div>
+                )}
+
+                {/* Left Editorial Overlay Card */}
+                <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-10 lg:p-14 max-w-2xl">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.n}
+                      initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
+                      transition={{ duration: 0.35 }}
+                      className="space-y-4"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs text-[#d4a24c]">
+                          {current.n}
+                        </span>
+                        <span className="w-6 h-px bg-[#d4a24c]/60" />
+                        <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4a24c]">
+                          {current.kicker}
+                        </span>
+                      </div>
+
+                      <h3 className="font-serif font-normal text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.04]">
+                        {current.titleA}{" "}
+                        <span className="italic text-[#d4a24c]">
+                          {current.titleB}
+                        </span>
+                      </h3>
+
+                      <p className="text-sm sm:text-base font-light leading-relaxed text-white/80">
+                        {current.body}
+                      </p>
+
+                      <div className="pt-1">
+                        <span className="inline-block font-mono text-[10px] uppercase tracking-[0.24em] text-[#f2c977] border border-[#d4a24c]/60 bg-[#080807]/75 px-4 py-1.5 rounded-full">
+                          {current.tag}
+                        </span>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
               </div>
-            </div>
             </ScrollParallax>
 
             {/* Bottom 5-Column Full-Width Selector Strip */}
@@ -174,9 +175,8 @@ export function ExperienceShowcase() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveIndex(idx)}
-                    className={`relative text-left p-5 transition-colors cursor-pointer group ${
-                      isSelected ? "bg-[#17140f]" : "hover:bg-[#13110d]"
-                    }`}
+                    className={`relative text-left p-5 transition-colors cursor-pointer group ${isSelected ? "bg-[#17140f]" : "hover:bg-[#13110d]"
+                      }`}
                   >
                     {isSelected && (
                       <motion.div
@@ -186,9 +186,8 @@ export function ExperienceShowcase() {
                     )}
                     <div className="flex items-center justify-between mb-2">
                       <span
-                        className={`font-mono text-xs ${
-                          isSelected ? "text-[#d4a24c]" : "text-white/40"
-                        }`}
+                        className={`font-mono text-xs ${isSelected ? "text-[#d4a24c]" : "text-white/65"
+                          }`}
                       >
                         {pillar.n}
                       </span>
@@ -206,6 +205,35 @@ export function ExperienceShowcase() {
                 );
               })}
             </div>
+
+            {/* Crawl-accessible summary of all 5 pillars in initial SSR HTML */}
+            <dl className="sr-only">
+              {EXPERIENCE_PILLARS.map((pillar) => (
+                <div key={pillar.n}>
+                  <dt>
+                    {pillar.kicker}: {pillar.titleA} {pillar.titleB}
+                  </dt>
+                  <dd>{pillar.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-end gap-6 text-xs font-mono uppercase tracking-[0.18em]">
+            <Link
+              href="/membership/"
+              className="inline-flex items-center gap-1.5 text-[#d4a24c] hover:text-[#f2c977] underline underline-offset-4 decoration-[#d4a24c]/55 transition-colors"
+            >
+              <span>Membership options</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/fuel-handling/"
+              className="inline-flex items-center gap-1.5 text-[#d4a24c] hover:text-[#f2c977] underline underline-offset-4 decoration-[#d4a24c]/55 transition-colors"
+            >
+              <span>On-site Jet-A &amp; handling</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </ScrollReveal>
       </div>

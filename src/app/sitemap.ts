@@ -3,7 +3,7 @@ import { SITE } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.baseUrl.replace(/\/$/, "");
-  const lastModified = "2026-12-10";
+  const lastModified = "2026-12-11";
 
   return [
     {
