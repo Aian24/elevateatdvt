@@ -109,7 +109,7 @@ export function RequestAccessForm({
         </label>
       </div>
 
-      <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
+      <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/75">
         <span>Inquiry focus</span>
         <select
           id={`${uid}-interest`}
@@ -131,7 +131,7 @@ export function RequestAccessForm({
       </label>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
+        <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/75">
           <span>Name</span>
           <input
             id={`${uid}-name`}
@@ -142,11 +142,11 @@ export function RequestAccessForm({
             placeholder="Full name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors"
+            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/60 outline-none transition-colors"
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
+        <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/75">
           <span>Email</span>
           <input
             id={`${uid}-email`}
@@ -157,12 +157,12 @@ export function RequestAccessForm({
             placeholder="you@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors"
+            className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/60 outline-none transition-colors"
           />
         </label>
       </div>
 
-      <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
+      <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/75">
         <span>Phone</span>
         <input
           id={`${uid}-phone`}
@@ -172,11 +172,11 @@ export function RequestAccessForm({
           placeholder="Optional"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors"
+          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/60 outline-none transition-colors"
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
+      <label className="flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/75">
         <span>Notes</span>
         <textarea
           id={`${uid}-notes`}
@@ -186,7 +186,7 @@ export function RequestAccessForm({
           placeholder={getInterestPlaceholder(interest)}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/55 outline-none transition-colors resize-y"
+          className="bg-white/[0.04] border border-white/20 focus:border-[#d4a24c] rounded-sm px-4 py-3 text-sm font-sans font-light text-white placeholder:text-white/60 outline-none transition-colors resize-y"
         />
       </label>
 
@@ -209,7 +209,7 @@ export function RequestAccessForm({
                 location: emailLocation,
               })
             }
-            className="inline-flex items-center gap-2 text-xs tracking-[0.08em] text-white/65 hover:text-[#f2c977] transition-colors"
+            className="inline-flex items-center gap-2 text-xs tracking-[0.08em] text-white/80 underline underline-offset-4 decoration-white/30 hover:text-[#f2c977] transition-colors"
           >
             <Mail className="w-3.5 h-3.5 text-[#d4a24c]" />
             <span>{SITE.email}</span>
@@ -220,13 +220,12 @@ export function RequestAccessForm({
       {feedback && (
         <div
           aria-live="polite"
-          className={`flex items-center gap-2 text-xs tracking-wide ${
-            status === "ok"
+          className={`flex items-center gap-2 text-xs tracking-wide ${status === "ok"
               ? "text-[#9dbe88]"
               : status === "err"
                 ? "text-[#e09383]"
-                : "text-white/65"
-          }`}
+                : "text-white/80"
+            }`}
         >
           {status === "ok" && <CheckCircle2 className="w-4 h-4 shrink-0" />}
           {status === "err" && <AlertCircle className="w-4 h-4 shrink-0" />}

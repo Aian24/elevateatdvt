@@ -161,6 +161,8 @@ export const RELATED_PAGES = [
   { label: "Facility", href: "/facility/" },
   { label: "Membership", href: "/membership/" },
   { label: "Fuel & Handling", href: "/fuel-handling/" },
+  { label: "Scottsdale Alternative", href: "/scottsdale-hangar-alternative/" },
+  { label: "Transient Stays", href: "/transient-hangar/" },
   { label: "FAQ", href: "/faq/" },
   { label: "Request access", href: "/#contact" },
 ] as const;

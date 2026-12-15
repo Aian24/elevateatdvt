@@ -55,6 +55,20 @@ function inferSubpageContext(breadcrumb?: string): {
       defaultInterest: "fuel",
     };
   }
+  if (b.includes("scottsdale")) {
+    return {
+      sourcePath: "/scottsdale-hangar-alternative/",
+      sourceKey: "scottsdale_alternative",
+      defaultInterest: "membership",
+    };
+  }
+  if (b.includes("transient")) {
+    return {
+      sourcePath: "/transient-hangar/",
+      sourceKey: "transient_hangar",
+      defaultInterest: "facility",
+    };
+  }
   if (b.includes("faq")) {
     return {
       sourcePath: "/faq/",

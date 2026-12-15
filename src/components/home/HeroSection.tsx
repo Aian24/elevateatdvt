@@ -153,7 +153,7 @@ export function HeroSection() {
           playsInline
           preload="none"
           disablePictureInPicture
-          aria-label="Elevate hangar ambience video"
+          aria-hidden="true"
           className={`absolute inset-0 w-full h-full object-cover object-center scale-105 transition-opacity duration-1000 ${videoReady ? "opacity-100" : "opacity-0"
             }`}
         />

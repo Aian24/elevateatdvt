@@ -53,7 +53,7 @@ export function ExperienceShowcase() {
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs tracking-wider text-white/60 mr-2">
+              <span className="font-mono text-xs tracking-wider text-white/75 mr-2">
                 {current.n} / 0{EXPERIENCE_PILLARS.length}
               </span>
               <button
@@ -195,7 +195,7 @@ export function ExperienceShowcase() {
                         <JetIcon className="w-3.5 h-3.5 text-[#f2c977]" rotation={45} />
                       )}
                     </div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d4a24c]/85 mb-1">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d4a24c] mb-1">
                       {pillar.kicker}
                     </div>
                     <div className="font-serif text-lg text-white group-hover:text-[#f2c977] transition-colors">

@@ -9,7 +9,7 @@ import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
-  title: "Private Hangar Membership at KDVT — Phoenix & Scottsdale",
+  title: "Private Hangar Membership (KDVT)",
   description:
     "Invitation-based hangar membership at Deer Valley Airport (KDVT) in Phoenix, AZ 85027. Based and transient storage, lounge, and priority handling.",
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     },
   },
   ...buildSocialMetadata({
-    title: "Private Hangar Membership at KDVT | Elevate at DVT",
+    title: "Private Hangar Membership (KDVT) | Elevate at DVT",
     description:
       "Invitation-based hangar membership at Deer Valley Airport (KDVT) in Phoenix, AZ 85027. Based and transient storage, lounge, and priority handling.",
     url: "/membership/",

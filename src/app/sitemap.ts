@@ -3,7 +3,7 @@ import { SITE } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.baseUrl.replace(/\/$/, "");
-  const lastModified = "2026-12-11";
+  const lastModified = "2026-12-15";
 
   return [
     {
@@ -28,7 +28,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/fuel-handling/`,
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.85,
+    },
+    {
+      url: `${base}/scottsdale-hangar-alternative/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${base}/transient-hangar/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${base}/faq/`,

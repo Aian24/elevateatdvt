@@ -22,6 +22,8 @@
 - [Home](https://elevateatdvt.com/): Overview, interactive airspace view around KDVT, facility highlights, and Request Access inquiry form.
 - [The Facility](https://elevateatdvt.com/facility/): Lounge, café, boardroom, hangar specifications, and Northwest Airpark access near Scottsdale and Paradise Valley.
 - [Membership](https://elevateatdvt.com/membership/): Invitation-based hangar membership benefits, based vs. seasonal/transient options, and tour inquiries.
-- [Fuel & Handling](https://elevateatdvt.com/fuel-handling/): On-site Jet-A fuel farm, priority runway access, and chief pilot/crew coordination.
+- [Fuel & Handling](https://elevateatdvt.com/fuel-handling/): On-site Jet-A fuel farm, priority runway access, and chief pilot/crew quick-turn coordination.
+- [Scottsdale Alternative](https://elevateatdvt.com/scottsdale-hangar-alternative/): Private hangar membership at KDVT serving Scottsdale and Paradise Valley owners looking for an uncrowded base.
+- [Transient & Seasonal Stays](https://elevateatdvt.com/transient-hangar/): Overnight, winter seasonal, and major-event aircraft storage and staging at KDVT.
 - [FAQ](https://elevateatdvt.com/faq/): 15 detailed answers covering location (AZ 85027), aircraft compatibility, KDVT vs. KSDL convenience, Jet-A fueling, crew support, and tours.
 

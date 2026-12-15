@@ -632,7 +632,7 @@ export function RadarSection() {
               onClick={() => setShowLabels((v) => !v)}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm border font-mono text-[10px] uppercase tracking-[0.2em] cursor-pointer transition-colors ${showLabels
                 ? "border-[#d4a24c]/70 bg-[#d4a24c]/15 text-[#f2c977]"
-                : "border-white/20 bg-[#11100d] text-white/60"
+                : "border-white/20 bg-[#11100d] text-white/75"
                 }`}
             >
               <Tag className="w-3 h-3" />
@@ -704,13 +704,13 @@ export function RadarSection() {
             <div className="absolute top-1/2 left-0 right-0 h-px bg-[#d4a24c]/20 -translate-y-1/2 pointer-events-none" />
 
             {/* Range Labels */}
-            <span className="absolute left-[51%] top-[2%] font-mono text-[9px] text-[#f2c977]/85">
+            <span className="absolute left-[51%] top-[2%] font-mono text-[9px] text-[#f2c977]">
               30 NM
             </span>
-            <span className="absolute left-[51%] top-[18.5%] font-mono text-[9px] text-[#d4a24c]/75">
+            <span className="absolute left-[51%] top-[18.5%] font-mono text-[9px] text-[#d4a24c]">
               20
             </span>
-            <span className="absolute left-[51%] top-[35%] font-mono text-[9px] text-[#d4a24c]/65">
+            <span className="absolute left-[51%] top-[35%] font-mono text-[9px] text-[#d4a24c]">
               10
             </span>
 
@@ -820,10 +820,10 @@ export function RadarSection() {
 
                   <span
                     className={`block transition-transform duration-200 ${isHighlighted
-                        ? "scale-125 text-[#f2c977] drop-shadow-[0_0_12px_rgba(242,201,119,0.95)]"
-                        : b.onGround
-                          ? "text-[#a97d34]"
-                          : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
+                      ? "scale-125 text-[#f2c977] drop-shadow-[0_0_12px_rgba(242,201,119,0.95)]"
+                      : b.onGround
+                        ? "text-[#a97d34]"
+                        : "text-[#d4a24c] drop-shadow-[0_0_6px_rgba(212,162,76,0.75)]"
                       }`}
                   >
                     <JetIcon className="w-4 h-4" rotation={b.track} />

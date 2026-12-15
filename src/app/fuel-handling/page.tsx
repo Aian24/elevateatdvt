@@ -9,7 +9,7 @@ import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { ScrollReveal } from "@/components/AirplaneAnimations";
 
 export const metadata: Metadata = {
-  title: "Jet-A Fuel & Priority Aircraft Handling at KDVT",
+  title: "Jet-A Fuel & Handling at KDVT",
   description:
     "Competitive on-site Jet-A fuel, priority runway access, and full-service line handling for jets and aircraft at Phoenix Deer Valley Airport (KDVT).",
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     },
   },
   ...buildSocialMetadata({
-    title: "Jet-A Fuel & Priority Aircraft Handling at KDVT | Elevate at DVT",
+    title: "Jet-A Fuel & Handling at KDVT | Elevate at DVT",
     description:
       "Competitive on-site Jet-A fuel, priority runway access, and full-service line handling for jets and aircraft at Phoenix Deer Valley Airport (KDVT).",
     url: "/fuel-handling/",
@@ -135,9 +135,9 @@ export default function FuelHandlingPage() {
         </ScrollReveal>
 
         <ScrollReveal>
-          <section className="space-y-4">
+          <section className="space-y-5">
             <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
-              Built for chief pilots, crews &amp; quick turns
+              Flight department &amp; chief pilot quick-turn guide
             </h2>
             <p className="font-light text-base leading-relaxed text-white/78">
               Whether repositioning between Scottsdale, Aspen, Van Nuys, or Los
@@ -145,6 +145,41 @@ export default function FuelHandlingPage() {
               transfers, and aircraft staging directly ahead of arrival so crew
               duty time and departure windows stay protected.
             </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+              <div className="p-4 rounded-sm border border-white/15 bg-[#11100d] space-y-1.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4a24c]">
+                  01 · Pre-Arrival Note
+                </div>
+                <h3 className="font-serif text-lg text-white">
+                  Coordinate Uplift
+                </h3>
+                <p className="text-xs font-light leading-relaxed text-white/78">
+                  Send ETA, tail type, and Jet-A gallon expectations directly to Operations ahead of wheels-down.
+                </p>
+              </div>
+              <div className="p-4 rounded-sm border border-white/15 bg-[#11100d] space-y-1.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4a24c]">
+                  02 · Curb to Wing
+                </div>
+                <h3 className="font-serif text-lg text-white">
+                  Ramp &amp; Lounges
+                </h3>
+                <p className="text-xs font-light leading-relaxed text-white/78">
+                  Principals step straight into waiting vehicles or private reception while crews utilize the café and boardroom.
+                </p>
+              </div>
+              <div className="p-4 rounded-sm border border-white/15 bg-[#11100d] space-y-1.5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4a24c]">
+                  03 · Departure Ready
+                </div>
+                <h3 className="font-serif text-lg text-white">
+                  Priority Staging
+                </h3>
+                <p className="text-xs font-light leading-relaxed text-white/78">
+                  Aircraft are fueled from our on-site farm and pre-staged for expedited KDVT runway departure.
+                </p>
+              </div>
+            </div>
           </section>
         </ScrollReveal>
 
@@ -171,14 +206,21 @@ export default function FuelHandlingPage() {
               >
                 submit a request
               </Link>
-              . You can also learn more about the{" "}
+              . You can also explore{" "}
+              <Link
+                href="/transient-hangar/"
+                className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
+              >
+                transient hangar stays
+              </Link>
+              , view our{" "}
               <Link
                 href="/facility/"
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
               >
                 facility
-              </Link>{" "}
-              or explore{" "}
+              </Link>
+              , or check{" "}
               <Link
                 href="/membership/"
                 className="text-[#d4a24c] underline underline-offset-4 hover:text-[#f2c977]"
