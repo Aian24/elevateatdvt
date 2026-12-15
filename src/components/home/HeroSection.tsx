@@ -167,8 +167,8 @@ export function HeroSection() {
           className={`object-cover object-center transition-opacity duration-700 ${videoReady ? "opacity-0 pointer-events-none" : "opacity-100"
             }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080807]/70 via-[#080807]/25 to-[#080807]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/90 via-[#080807]/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080807]/75 via-[#080807]/40 to-[#080807]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/92 via-[#080807]/65 to-transparent" />
       </div>
 
       {/* Animated GIF-style flying airplane & contrail across hero sky */}
@@ -233,7 +233,7 @@ export function HeroSection() {
           type="button"
           onClick={toggleVideo}
           aria-pressed={isPlaying}
-          className="hidden sm:inline-flex items-center gap-2 absolute right-10 lg:right-16 bottom-8 z-20 font-mono text-[10px] uppercase tracking-[0.22em] text-white/80 hover:text-[#f2c977] bg-[#080807]/65 border border-white/25 px-3.5 py-2 rounded-sm backdrop-blur-md transition-colors cursor-pointer"
+          className="hidden sm:inline-flex items-center gap-2 absolute right-10 lg:right-16 bottom-8 z-20 font-mono text-[10px] uppercase tracking-[0.22em] text-white/90 hover:text-[#f2c977] bg-[#080807]/85 border border-white/25 px-3.5 py-2 rounded-sm backdrop-blur-md transition-colors cursor-pointer"
         >
           {isPlaying ? (
             <>

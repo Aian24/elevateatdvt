@@ -87,49 +87,49 @@ export function FacilityGallery() {
               className="lg:col-span-7 flex"
               innerClassName="w-full h-full flex"
             >
-            <div className="relative w-full h-full rounded-sm overflow-hidden border border-white/15 bg-[#11100d] min-h-[380px] flex flex-col justify-end group">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={featured.id}
-                  initial={prefersReduced ? false : { opacity: 0.3, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={prefersReduced ? undefined : { opacity: 0.3 }}
-                  transition={{ duration: 0.45 }}
-                  className="absolute inset-0"
+              <div className="relative w-full h-full rounded-sm overflow-hidden border border-white/15 bg-[#11100d] min-h-[380px] flex flex-col justify-end group">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={featured.id}
+                    initial={prefersReduced ? false : { opacity: 0.3, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={prefersReduced ? undefined : { opacity: 0.3 }}
+                    transition={{ duration: 0.45 }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={featured.img}
+                      alt={`${featured.title} — ${featured.tag} at Elevate at DVT`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/72 to-[#080807]/15" />
+                  </motion.div>
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(featuredIdx)}
+                  aria-label={`Expand ${featured.title} full screen`}
+                  className="absolute top-5 right-5 z-20 inline-flex items-center gap-2 bg-[#080807]/75 hover:bg-[#d4a24c] text-white hover:text-[#080807] border border-white/20 px-3.5 py-2 rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors cursor-pointer"
                 >
-                  <Image
-                    src={featured.img}
-                    alt={`${featured.title} — ${featured.tag} at Elevate at DVT`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/25 to-transparent" />
-                </motion.div>
-              </AnimatePresence>
+                  <Expand className="w-3.5 h-3.5" />
+                  <span>Inspect</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(featuredIdx)}
-                aria-label={`Expand ${featured.title} full screen`}
-                className="absolute top-5 right-5 z-20 inline-flex items-center gap-2 bg-[#080807]/75 hover:bg-[#d4a24c] text-white hover:text-[#080807] border border-white/20 px-3.5 py-2 rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors cursor-pointer"
-              >
-                <Expand className="w-3.5 h-3.5" />
-                <span>Inspect</span>
-              </button>
-
-              <div className="relative z-10 p-6 sm:p-9 max-w-xl">
-                <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4a24c] mb-2">
-                  0{featuredIdx + 1} · {featured.tag}
+                <div className="relative z-10 p-6 sm:p-9 max-w-xl">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4a24c] mb-2">
+                    0{featuredIdx + 1} · {featured.tag}
+                  </div>
+                  <h3 className="font-serif text-3xl sm:text-4xl text-white mb-2">
+                    {featured.title}
+                  </h3>
+                  <p className="text-sm sm:text-base font-light text-white/80 leading-relaxed">
+                    {featured.description}
+                  </p>
                 </div>
-                <h3 className="font-serif text-3xl sm:text-4xl text-white mb-2">
-                  {featured.title}
-                </h3>
-                <p className="text-sm sm:text-base font-light text-white/80 leading-relaxed">
-                  {featured.description}
-                </p>
               </div>
-            </div>
             </ScrollParallax>
 
             {/* Right: 5 Interactive Space Thumbnails */}
@@ -143,8 +143,8 @@ export function FacilityGallery() {
                     onClick={() => setFeaturedIdx(idx)}
                     onDoubleClick={() => setLightboxIdx(idx)}
                     className={`flex items-center gap-4 p-3 rounded-sm border text-left transition-all cursor-pointer ${isActive
-                        ? "border-[#d4a24c] bg-[#161410]"
-                        : "border-white/12 bg-[#100f0d] hover:border-white/30"
+                      ? "border-[#d4a24c] bg-[#161410]"
+                      : "border-white/12 bg-[#100f0d] hover:border-white/30"
                       }`}
                   >
                     <div className="relative w-24 sm:w-28 aspect-[4/3] rounded-sm overflow-hidden shrink-0 bg-[#080807]">

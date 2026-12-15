@@ -99,8 +99,8 @@ export function ExperienceShowcase() {
                       className="object-cover"
                       style={{ objectPosition: current.objPosition }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/95 via-[#080807]/55 to-transparent" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-[#080807]/35" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#080807]/95 via-[#080807]/75 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/35 to-[#080807]/40" />
                   </motion.div>
                 </AnimatePresence>
 

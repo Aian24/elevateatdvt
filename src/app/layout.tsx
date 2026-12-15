@@ -99,9 +99,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="elevate-ga4" strategy="afterInteractive">
+            <Script id="elevate-ga4" strategy="lazyOnload">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.gaId}',{anonymize_ip:true});`}
             </Script>
           </>

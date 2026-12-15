@@ -38,19 +38,19 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div
+          <ul
             className="flex flex-wrap gap-2.5"
             aria-label="Membership highlights"
           >
             {TRUST_CHIPS.map((chip) => (
-              <span
+              <li
                 key={chip}
-                className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80 border border-white/18 px-3.5 py-1.5 rounded-full"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/85 border border-white/20 px-3.5 py-1.5 rounded-full"
               >
                 {chip}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
 
           {/* Direct Operations & Corrected Address (85027) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 py-2 border-y border-white/12">
@@ -69,7 +69,7 @@ export function ContactSection() {
                     location: "contact_section",
                   })
                 }
-                className="mt-1 inline-flex items-center gap-2 font-mono text-sm tracking-[0.06em] text-[#d4a24c] hover:text-[#f2c977] transition-colors"
+                className="mt-1 inline-flex items-center gap-2 font-mono text-sm tracking-[0.06em] text-[#d4a24c] underline underline-offset-4 decoration-[#d4a24c]/60 hover:text-[#f2c977] transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>{SITE.phoneDisplay}</span>
@@ -93,7 +93,7 @@ export function ContactSection() {
                     location: "contact_section",
                   })
                 }
-                className="mt-1 inline-flex items-center gap-1.5 text-sm font-light tracking-[0.06em] text-white/75 hover:text-[#f2c977] transition-colors"
+                className="mt-1 inline-flex items-center gap-1.5 text-sm font-light tracking-[0.06em] text-white/80 underline underline-offset-4 decoration-white/30 hover:text-[#f2c977] transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#d4a24c]" />
                 <span>
@@ -142,7 +142,7 @@ export function ContactSection() {
               sizes="(max-width: 1024px) 100vw, 480px"
               className="object-cover object-[center_30%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080807]/85 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080807]/95 via-[#080807]/45 to-transparent" />
             <div className="absolute left-6 bottom-6 right-6 flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white">
                 The Facility · Deer Valley

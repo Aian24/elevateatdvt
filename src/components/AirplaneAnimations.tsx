@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 /**
  * Hydration-safe client mount check (always false during SSR & initial hydration, true after mount).
@@ -335,8 +335,8 @@ export function SectionFlybyJets({
             isAscend
               ? "M -60 320 Q 520 200 1460 55"
               : isCross
-              ? "M 1460 110 Q 760 190 -60 280"
-              : "M -60 120 Q 640 230 1460 175"
+                ? "M 1460 110 Q 760 190 -60 280"
+                : "M -60 120 Q 640 230 1460 175"
           }
           stroke="rgba(212,162,76,0.22)"
           strokeWidth="1.2"
@@ -365,8 +365,8 @@ export function SectionFlybyJets({
           top: isAscend
             ? ["78%", "45%", "14%"]
             : isCross
-            ? ["26%", "46%", "68%"]
-            : ["30%", "54%", "42%"],
+              ? ["26%", "46%", "68%"]
+              : ["30%", "54%", "42%"],
           opacity: [0, 0.9, 0.9, 0],
         }}
         transition={{
@@ -477,7 +477,7 @@ export function ScrollReveal({
     mass: 0.4,
   });
 
-  const opacity = useTransform(smooth, [0, 0.14, 0.86, 1], [0.12, 1, 1, 0.12]);
+  const opacity = useTransform(smooth, [0, 0.12, 0.88, 1], [0, 1, 1, 0]);
   const y = useTransform(smooth, [0, 0.15, 0.85, 1], [42, 0, 0, -34]);
   const scale = useTransform(smooth, [0, 0.15, 0.85, 1], [0.97, 1, 1, 0.98]);
 
