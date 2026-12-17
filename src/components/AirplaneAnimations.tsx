@@ -254,13 +254,13 @@ export function HeroFlightPath({ className = "" }: { className?: string }) {
         />
       </svg>
 
-      {/* Primary Hero Animated Private Jet (GIF-style continuous flight loop with strobe & engine glow) */}
+      {/* Primary Hero Animated Private Jet (GPU-composited flight loop with strobe & engine glow) */}
       <motion.div
-        className="absolute"
-        initial={{ left: "-4%", top: "84%", opacity: 0 }}
+        className="absolute left-0 top-0 will-change-transform"
+        initial={{ x: "-4vw", y: 242, opacity: 0 }}
         animate={{
-          left: ["-4%", "26%", "58%", "104%"],
-          top: ["84%", "58%", "34%", "11%"],
+          x: ["-4vw", "26vw", "58vw", "104vw"],
+          y: [242, 167, 98, 32],
           opacity: [0, 1, 1, 0],
           scale: [0.85, 1.05, 1.15, 0.9],
           rotate: [78, 76, 74, 72],
@@ -283,11 +283,11 @@ export function HeroFlightPath({ className = "" }: { className?: string }) {
 
       {/* Secondary high-altitude crossing jet */}
       <motion.div
-        className="absolute text-white/80 drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]"
-        initial={{ left: "104%", top: "28%", opacity: 0 }}
+        className="absolute left-0 top-0 text-white/80 drop-shadow-[0_0_10px_rgba(255,255,255,0.7)] will-change-transform"
+        initial={{ x: "104vw", y: 80, opacity: 0 }}
         animate={{
-          left: ["104%", "48%", "-5%"],
-          top: ["28%", "47%", "67%"],
+          x: ["104vw", "48vw", "-5vw"],
+          y: [80, 135, 193],
           opacity: [0, 0.85, 0.85, 0],
         }}
         transition={{
@@ -354,19 +354,20 @@ export function SectionFlybyJets({
 
       {/* Primary Gold Jet */}
       <motion.div
-        className="absolute"
+        className="absolute left-0 will-change-transform"
+        style={{ top: isAscend ? "78%" : isCross ? "26%" : "30%" }}
         initial={{
-          left: isCross ? "104%" : "-4%",
-          top: isAscend ? "78%" : isCross ? "26%" : "30%",
+          x: isCross ? "104vw" : "-4vw",
+          y: 0,
           opacity: 0,
         }}
         animate={{
-          left: isCross ? ["104%", "-5%"] : ["-4%", "105%"],
-          top: isAscend
-            ? ["78%", "45%", "14%"]
+          x: isCross ? ["104vw", "-5vw"] : ["-4vw", "105vw"],
+          y: isAscend
+            ? [0, -140, -280]
             : isCross
-              ? ["26%", "46%", "68%"]
-              : ["30%", "54%", "42%"],
+              ? [0, 90, 180]
+              : [0, 100, 50],
           opacity: [0, 0.9, 0.9, 0],
         }}
         transition={{
@@ -387,15 +388,16 @@ export function SectionFlybyJets({
 
       {/* Secondary High-Altitude White Jet */}
       <motion.div
-        className="absolute text-white/55 drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]"
+        className="absolute left-0 text-white/55 drop-shadow-[0_0_8px_rgba(255,255,255,0.55)] will-change-transform"
+        style={{ top: isAscend ? "22%" : "72%" }}
         initial={{
-          left: isCross ? "-4%" : "104%",
-          top: isAscend ? "22%" : "72%",
+          x: isCross ? "-4vw" : "104vw",
+          y: 0,
           opacity: 0,
         }}
         animate={{
-          left: isCross ? ["-4%", "105%"] : ["104%", "-5%"],
-          top: isAscend ? ["22%", "34%"] : ["72%", "52%"],
+          x: isCross ? ["-4vw", "105vw"] : ["104vw", "-5vw"],
+          y: isAscend ? [0, 55] : [0, -90],
           opacity: [0, 0.7, 0.7, 0],
         }}
         transition={{

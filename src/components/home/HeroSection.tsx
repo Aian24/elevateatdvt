@@ -148,7 +148,6 @@ export function HeroSection() {
       <div className="absolute inset-0 overflow-hidden z-0">
         <video
           ref={videoRef}
-          poster="/assets/hero-lcp.webp"
           muted
           playsInline
           preload="none"

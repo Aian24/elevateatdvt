@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Crosshair, Pause, Play, Tag } from "lucide-react";
 import { MEMBER_CITIES, SITE, type MemberCity } from "@/data/site";
@@ -298,7 +299,10 @@ export function RadarSection() {
 
   const blips = useMemo(() => {
     const R = 47;
-    return sortedFlights
+    // Keep interactive blip buttons separated by >= 12% scope distance (~39px+ on mobile)
+    // so neighboring WCAG 2.2 24x24px touch targets never overlap or obscure each other.
+    const MIN_INTERACTIVE_DIST_PCT = 12;
+    const raw = sortedFlights
       .filter((a) => a.dist <= RADAR_RANGE_NM)
       .slice(0, 40)
       .map((a, idx) => {
@@ -313,7 +317,30 @@ export function RadarSection() {
           showLabel: showLabels && !a.onGround && a.dist > 3 && idx < 6,
         };
       });
-  }, [sortedFlights, showLabels]);
+
+    const placed: Array<{ x: number; y: number }> = [];
+    const interactiveIds = new Set<string>();
+    const ordered = [...raw].sort((a, b) => {
+      if (a.id === selectedId) return -1;
+      if (b.id === selectedId) return 1;
+      return 0;
+    });
+
+    for (const item of ordered) {
+      const tooClose = placed.some(
+        (p) => Math.hypot(item.x - p.x, item.y - p.y) < MIN_INTERACTIVE_DIST_PCT
+      );
+      if (!tooClose) {
+        placed.push({ x: item.x, y: item.y });
+        interactiveIds.add(item.id);
+      }
+    }
+
+    return raw.map((item) => ({
+      ...item,
+      interactive: interactiveIds.has(item.id),
+    }));
+  }, [sortedFlights, showLabels, selectedId]);
 
   const cityVector = useMemo(() => {
     if (!activeCity) return null;
@@ -376,14 +403,21 @@ export function RadarSection() {
       )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-8 w-3/5 h-3/4 opacity-20 bg-cover bg-center"
+        className="pointer-events-none absolute -right-10 -top-8 w-3/5 h-3/4 opacity-20 overflow-hidden"
         style={{
-          backgroundImage: "url('/assets/jet-aerial.webp')",
           maskImage: "radial-gradient(62% 62% at 62% 40%, #000, transparent 74%)",
           WebkitMaskImage:
             "radial-gradient(62% 62% at 62% 40%, #000, transparent 74%)",
         }}
-      />
+      >
+        <Image
+          src="/assets/jet-aerial.webp"
+          alt=""
+          fill
+          sizes="(max-width: 1280px) 60vw, 768px"
+          className="object-cover object-center"
+        />
+      </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080807] via-[#080807]/75 to-[#080807]" />
 
       {/* Animated ambient aircraft flybys across the airspace */}
@@ -393,11 +427,11 @@ export function RadarSection() {
           className="pointer-events-none absolute inset-0 overflow-hidden z-[1]"
         >
           <motion.div
-            className="absolute top-[16%] text-[#f2c977]/65 drop-shadow-[0_0_12px_rgba(212,162,76,0.9)]"
-            initial={{ left: "-5%", opacity: 0 }}
+            className="absolute left-0 top-[16%] text-[#f2c977]/65 drop-shadow-[0_0_12px_rgba(212,162,76,0.9)] will-change-transform"
+            initial={{ x: "-5vw", y: 0, opacity: 0 }}
             animate={{
-              left: "105%",
-              top: ["16%", "10%"],
+              x: "105vw",
+              y: [0, -56],
               opacity: [0, 0.9, 0.9, 0],
             }}
             transition={{ duration: 11, repeat: Infinity, ease: "linear" }}
@@ -406,11 +440,11 @@ export function RadarSection() {
           </motion.div>
 
           <motion.div
-            className="absolute bottom-[20%] text-white/55 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]"
-            initial={{ left: "104%", opacity: 0 }}
+            className="absolute left-0 bottom-[20%] text-white/55 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] will-change-transform"
+            initial={{ x: "104vw", y: 0, opacity: 0 }}
             animate={{
-              left: "-6%",
-              bottom: ["20%", "30%"],
+              x: "-6vw",
+              y: [0, -90],
               opacity: [0, 0.8, 0.8, 0],
             }}
             transition={{
@@ -674,16 +708,16 @@ export function RadarSection() {
               <>
                 <motion.div
                   aria-hidden="true"
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d4a24c]/45 pointer-events-none"
-                  initial={{ width: "4%", height: "4%", opacity: 0.75 }}
-                  animate={{ width: "100%", height: "100%", opacity: 0 }}
+                  className="absolute inset-0 rounded-full border border-[#d4a24c]/45 pointer-events-none will-change-transform"
+                  initial={{ scale: 0.04, opacity: 0.75 }}
+                  animate={{ scale: 1, opacity: 0 }}
                   transition={{ duration: 4.5, repeat: Infinity, ease: "easeOut" }}
                 />
                 <motion.div
                   aria-hidden="true"
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#f2c977]/30 pointer-events-none"
-                  initial={{ width: "4%", height: "4%", opacity: 0.6 }}
-                  animate={{ width: "100%", height: "100%", opacity: 0 }}
+                  className="absolute inset-0 rounded-full border border-[#f2c977]/30 pointer-events-none will-change-transform"
+                  initial={{ scale: 0.04, opacity: 0.6 }}
+                  animate={{ scale: 1, opacity: 0 }}
                   transition={{
                     duration: 4.5,
                     delay: 2.25,
@@ -793,24 +827,11 @@ export function RadarSection() {
               </motion.div>
             )}
 
-            {/* Smooth-Gliding Gold Aircraft Blips (zero flicker, no distant ground clutter) */}
+            {/* Smooth-Gliding Gold Aircraft Blips (zero flicker, spaced interactive targets) */}
             {blips.map((b) => {
               const isHighlighted = selectedId === b.id;
-              return (
-                <button
-                  key={b.id}
-                  type="button"
-                  onMouseEnter={() => setSelectedId(b.id)}
-                  onClick={() =>
-                    setSelectedId((prev) => (prev === b.id ? null : b.id))
-                  }
-                  aria-label={`${b.callsign} ${b.type} at ${fmtAltFull(b)}`}
-                  style={{
-                    left: `${b.x.toFixed(2)}%`,
-                    top: `${b.y.toFixed(2)}%`,
-                  }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 z-[4] transition-[left,top] duration-1000 ease-linear cursor-pointer p-1.5"
-                >
+              const blipVisual = (
+                <>
                   {isHighlighted && (
                     <span
                       aria-hidden="true"
@@ -830,18 +851,56 @@ export function RadarSection() {
                   </span>
 
                   {(b.showLabel || isHighlighted) && (
-                    <span className="pointer-events-none absolute left-5 -top-2 whitespace-nowrap font-mono text-[9px] text-white bg-[#080807]/90 px-1.5 py-0.5 rounded-[2px] border border-[#d4a24c]/45">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-5 -top-2 whitespace-nowrap font-mono text-[9px] text-white bg-[#080807]/90 px-1.5 py-0.5 rounded-[2px] border border-[#d4a24c]/45"
+                    >
                       <span className="text-[#f2c977]">{b.callsign}</span>{" "}
                       {fmtAltShort(b)}
                     </span>
                   )}
+                </>
+              );
+
+              if (!b.interactive) {
+                return (
+                  <span
+                    key={b.id}
+                    aria-hidden="true"
+                    style={{
+                      left: `${b.x.toFixed(2)}%`,
+                      top: `${b.y.toFixed(2)}%`,
+                    }}
+                    className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-[3] flex items-center justify-center w-6 h-6 transition-[left,top] duration-1000 ease-linear"
+                  >
+                    {blipVisual}
+                  </span>
+                );
+              }
+
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onMouseEnter={() => setSelectedId(b.id)}
+                  onClick={() =>
+                    setSelectedId((prev) => (prev === b.id ? null : b.id))
+                  }
+                  aria-label={`${b.callsign}${fmtAltShort(b) ? ` ${fmtAltShort(b)}` : ""} — ${b.type} at ${fmtAltFull(b)}`}
+                  style={{
+                    left: `${b.x.toFixed(2)}%`,
+                    top: `${b.y.toFixed(2)}%`,
+                  }}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 z-[4] flex items-center justify-center w-6 h-6 transition-[left,top] duration-1000 ease-linear cursor-pointer"
+                >
+                  {blipVisual}
                 </button>
               );
             })}
 
             {/* Center KDVT Marker */}
-            <div className="absolute left-1/2 top-1/2 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f2c977] shadow-[0_0_14px_3px_rgba(212,162,76,0.95)] z-[6]" />
-            <span className="absolute left-[calc(50%+10px)] top-[calc(50%+6px)] font-mono text-[10px] font-semibold tracking-[0.16em] text-white z-[6]">
+            <div className="pointer-events-none absolute left-1/2 top-1/2 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f2c977] shadow-[0_0_14px_3px_rgba(212,162,76,0.95)] z-[6]" />
+            <span className="pointer-events-none absolute left-[calc(50%+10px)] top-[calc(50%+6px)] font-mono text-[10px] font-semibold tracking-[0.16em] text-white z-[6]">
               KDVT
             </span>
           </div>

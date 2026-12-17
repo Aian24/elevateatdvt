@@ -72,8 +72,9 @@ export function Navbar() {
             <Image
               src="/assets/navbar-logo.webp"
               alt="Elevate at DVT"
-              width={400}
-              height={120}
+              width={266}
+              height={80}
+              sizes="(max-width: 640px) 106px, 134px"
               priority
               className="h-8 sm:h-9 xl:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
             />

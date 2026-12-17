@@ -111,7 +111,7 @@ export function FacilityGallery() {
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(featuredIdx)}
-                  aria-label={`Expand ${featured.title} full screen`}
+                  aria-label={`Inspect ${featured.title} full screen`}
                   className="absolute top-5 right-5 z-20 inline-flex items-center gap-2 bg-[#080807]/75 hover:bg-[#d4a24c] text-white hover:text-[#080807] border border-white/20 px-3.5 py-2 rounded-sm font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors cursor-pointer"
                 >
                   <Expand className="w-3.5 h-3.5" />

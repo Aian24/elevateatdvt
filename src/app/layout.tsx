@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import {
   Montserrat,
   Inter,
@@ -7,6 +6,7 @@ import {
 } from "next/font/google";
 import { SITE } from "@/data/site";
 import { OG_IMAGE_DEFAULT } from "@/data/pages";
+import { DeferredAnalytics } from "@/components/DeferredAnalytics";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -96,15 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         {!SITE.isDemoMode && SITE.gaId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}
-              strategy="lazyOnload"
-            />
-            <Script id="elevate-ga4" strategy="lazyOnload">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.gaId}',{anonymize_ip:true});`}
-            </Script>
-          </>
+          <DeferredAnalytics gaId={SITE.gaId} />
         )}
       </body>
     </html>
