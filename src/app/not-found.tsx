@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowLeft, Compass, Phone } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { RELATED_PAGES } from "@/data/pages";
 import { SITE } from "@/data/site";
 import { TrackedAnchor } from "@/components/TrackedAnchor";
 
@@ -53,21 +52,6 @@ export default function NotFound() {
               <span>Call {SITE.phoneDashed}</span>
             </TrackedAnchor>
           </div>
-
-          <nav
-            aria-label="Popular pages"
-            className="pt-6 border-t border-white/10 flex flex-wrap justify-center gap-2.5"
-          >
-            {RELATED_PAGES.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="font-mono text-[11px] uppercase tracking-[0.16em] border border-white/18 hover:border-[#d4a24c] hover:text-[#f2c977] px-4 py-2 rounded-full text-white/75 transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
         </div>
       </main>
 

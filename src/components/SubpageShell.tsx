@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Phone } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
@@ -11,7 +10,6 @@ import {
   SectionFlightDivider,
   SectionFlybyJets,
 } from "./AirplaneAnimations";
-import { RELATED_PAGES } from "@/data/pages";
 import { SITE } from "@/data/site";
 import type { InquiryInterestId } from "@/lib/inquire";
 import { RequestAccessForm } from "./RequestAccessForm";
@@ -192,23 +190,6 @@ export function SubpageShell({
                   />
                 </div>
               </section>
-            </ScrollReveal>
-
-            <ScrollReveal>
-              <nav
-                aria-label="Related pages"
-                className="pt-4 flex flex-wrap justify-center gap-2.5"
-              >
-                {RELATED_PAGES.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="font-mono text-[11px] uppercase tracking-[0.16em] border border-white/18 hover:border-[#d4a24c] hover:text-[#f2c977] px-4 py-2 rounded-full text-white/75 transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
             </ScrollReveal>
           </div>
         </article>
