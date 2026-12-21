@@ -20,7 +20,11 @@ export function Footer() {
             {SITE.address.full} ·{" "}
             <TrackedAnchor
               href={SITE.phoneHref}
-              eventParams={{ contact_type: "phone", location: "footer" }}
+              eventParams={{
+                method: "phone",
+                contact_type: "phone",
+                location: "footer",
+              }}
               className="text-white/90 underline underline-offset-4 decoration-[#d4a24c]/60 hover:text-[#f2c977] transition-colors"
             >
               {SITE.phoneDashed}

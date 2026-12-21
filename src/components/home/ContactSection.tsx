@@ -65,6 +65,7 @@ export function ContactSection() {
                 href={SITE.phoneHref}
                 onClick={() =>
                   trackGaEvent("contact_click", {
+                    method: "phone",
                     contact_type: "phone",
                     location: "contact_section",
                   })
@@ -89,6 +90,7 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 onClick={() =>
                   trackGaEvent("contact_click", {
+                    method: "maps",
                     contact_type: "maps",
                     location: "contact_section",
                   })

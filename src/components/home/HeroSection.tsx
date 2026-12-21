@@ -208,7 +208,11 @@ export function HeroSection() {
             <TrackedAnchor
               href={SITE.phoneHref}
               eventName="contact_click"
-              eventParams={{ method: "phone", location: "hero" }}
+              eventParams={{
+                method: "phone",
+                contact_type: "phone",
+                location: "hero",
+              }}
               className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.16em] text-white/85 hover:text-[#f2c977] border border-white/25 hover:border-[#d4a24c] px-6 py-4 rounded-sm backdrop-blur-sm bg-[#080807]/45 transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#d4a24c]" />

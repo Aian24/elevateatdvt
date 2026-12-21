@@ -205,6 +205,7 @@ export function RequestAccessForm({
             href={`mailto:${SITE.email}`}
             onClick={() =>
               trackGaEvent("contact_click", {
+                method: "email",
                 contact_type: "email",
                 location: emailLocation,
               })

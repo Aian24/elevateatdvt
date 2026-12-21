@@ -5,6 +5,7 @@ const isPleskStatic = process.env.PLESK_STATIC === "true";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  poweredByHeader: false,
   cacheComponents: !isPleskStatic,
   partialPrefetching: !isPleskStatic,
   ...(isPleskStatic

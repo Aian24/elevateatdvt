@@ -56,11 +56,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b ${
-          scrolled
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b ${scrolled
             ? "bg-[#080807]/92 backdrop-blur-md border-white/10 py-3.5"
             : "bg-gradient-to-b from-[#080807]/85 to-transparent border-transparent py-5"
-        }`}
+          }`}
       >
         <div className="w-full px-6 sm:px-8 lg:px-10 xl:px-16 2xl:px-24 flex items-center justify-between gap-3 lg:gap-4">
           {/* Architectural Building-Inspired Brand Logo */}
@@ -91,11 +90,10 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-1.5 whitespace-nowrap text-[10.5px] xl:text-[11px] uppercase tracking-[0.14em] xl:tracking-[0.2em] 2xl:tracking-[0.24em] transition-colors ${
-                    active
+                  className={`relative py-1.5 whitespace-nowrap text-[10.5px] xl:text-[11px] uppercase tracking-[0.14em] xl:tracking-[0.2em] 2xl:tracking-[0.24em] transition-colors ${active
                       ? "text-[#f2c977] font-semibold"
                       : "text-white/75 hover:text-[#f2c977] font-normal"
-                  }`}
+                    }`}
                 >
                   <span>{item.label}</span>
                   {active && (
@@ -114,7 +112,11 @@ export function Navbar() {
             <TrackedAnchor
               href={SITE.phoneHref}
               eventName="contact_click"
-              eventParams={{ method: "phone", location: "navbar_desktop" }}
+              eventParams={{
+                method: "phone",
+                contact_type: "phone",
+                location: "navbar_desktop",
+              }}
               className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap shrink-0 font-mono text-[11px] tracking-[0.1em] xl:tracking-[0.14em] text-white/80 hover:text-[#f2c977] transition-colors"
               aria-label={`Call ${SITE.phoneDashed}`}
             >
@@ -124,11 +126,10 @@ export function Navbar() {
 
             <Link
               href="/#contact"
-              className={`hidden sm:inline-flex items-center justify-center whitespace-nowrap shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] xl:tracking-[0.2em] px-4 xl:px-5 py-2.5 rounded-sm transition-all ${
-                isHome && activeSection === "contact"
+              className={`hidden sm:inline-flex items-center justify-center whitespace-nowrap shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] xl:tracking-[0.2em] px-4 xl:px-5 py-2.5 rounded-sm transition-all ${isHome && activeSection === "contact"
                   ? "bg-[#f2c977] text-[#080807] ring-2 ring-[#d4a24c]/60 shadow-[0_0_20px_rgba(212,162,76,0.45)]"
                   : "bg-[#d4a24c] hover:bg-[#f2c977] text-[#080807]"
-              }`}
+                }`}
             >
               Request access
             </Link>
@@ -166,11 +167,10 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`text-xs uppercase tracking-[0.24em] py-2 border-b border-white/10 flex items-center justify-between ${
-                      active
+                    className={`text-xs uppercase tracking-[0.24em] py-2 border-b border-white/10 flex items-center justify-between ${active
                         ? "text-[#f2c977] font-semibold"
                         : "text-white/80 hover:text-[#d4a24c]"
-                    }`}
+                      }`}
                   >
                     <span>{item.label}</span>
                     {active && (
@@ -183,7 +183,11 @@ export function Navbar() {
                 <TrackedAnchor
                   href={SITE.phoneHref}
                   eventName="contact_click"
-                  eventParams={{ method: "phone", location: "navbar_mobile" }}
+                  eventParams={{
+                    method: "phone",
+                    contact_type: "phone",
+                    location: "navbar_mobile",
+                  }}
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#d4a24c]"
                 >

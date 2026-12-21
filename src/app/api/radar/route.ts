@@ -219,6 +219,21 @@ export async function GET() {
     );
   }
 
+  // Serve last known good payload (up to 5 min old) if all upstream feeds temporarily fail
+  const STALE_MAX_MS = 5 * 60 * 1000;
+  if (cachedPayload && now - cachedPayload.ts < STALE_MAX_MS) {
+    return NextResponse.json(
+      {
+        ok: true,
+        source: cachedPayload.source,
+        aircraft: cachedPayload.aircraft,
+        cached: true,
+        stale: true,
+      },
+      { headers: { "Cache-Control": "public, s-maxage=10, stale-while-revalidate=30" } }
+    );
+  }
+
   return NextResponse.json(
     { ok: false, source: null, aircraft: [] },
     { status: 503 }
