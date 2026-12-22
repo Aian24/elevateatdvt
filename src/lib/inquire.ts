@@ -94,6 +94,29 @@ export function recordLandingContext(): {
   return { landingPage, currentPath };
 }
 
+export async function fetchChallengeToken(): Promise<string> {
+  for (const endpoint of ["/api/inquire/", "/inquire.php"]) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "GET",
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) continue;
+      const json = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        token?: string;
+      } | null;
+      if (json?.ok && json.token) {
+        return json.token;
+      }
+    } catch {
+      // try next endpoint
+    }
+  }
+  return "";
+}
+
 export async function submitInquiry(input: {
   name: string;
   email: string;
@@ -103,7 +126,9 @@ export async function submitInquiry(input: {
   sourcePage: string;
   landingPage: string;
   honeypot: string;
+  honeypotAlt: string;
   startedAt: number;
+  token: string;
 }): Promise<void> {
   const payload = JSON.stringify({
     name: input.name.trim(),
@@ -114,7 +139,9 @@ export async function submitInquiry(input: {
     source_page: input.sourcePage,
     landing_page: input.landingPage,
     company_url: input.honeypot,
+    website_url: input.honeypotAlt,
     form_started: input.startedAt,
+    _token: input.token,
   });
 
   let res = await fetch("/api/inquire/", {

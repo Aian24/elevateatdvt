@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import type { FaqItem } from "@/data/pages";
 import { useHydrated } from "@/components/AirplaneAnimations";
+import { trackGaEvent } from "@/lib/analytics";
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const hydrated = useHydrated();
@@ -24,7 +25,15 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               aria-expanded={isOpen}
               aria-controls={panelId}
-              onClick={() => setOpenIndex(isOpen ? null : idx)}
+              onClick={() => {
+                if (!isOpen) {
+                  trackGaEvent("faq_expand", {
+                    question_index: idx + 1,
+                    question: item.question,
+                  });
+                }
+                setOpenIndex(isOpen ? null : idx);
+              }}
               className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
               <span className="font-serif text-xl sm:text-2xl text-white group-hover:text-[#d4a24c] transition-colors">

@@ -11,6 +11,7 @@ import {
   ScrollReveal,
   useHydrated,
 } from "@/components/AirplaneAnimations";
+import { trackGaEvent } from "@/lib/analytics";
 
 interface Aircraft {
   id: string;
@@ -141,6 +142,22 @@ export function RadarSection() {
   const liveRef = useRef<Aircraft[]>([]);
   const demoRef = useRef<Aircraft[]>([]);
   const lastUpdateRef = useRef<number>(0);
+
+  const handleSelectAircraft = useCallback(
+    (id: string, callsign: string, type: string) => {
+      setSelectedId((prev) => {
+        const next = prev === id ? null : id;
+        if (next) {
+          trackGaEvent("radar_target_select", {
+            callsign,
+            aircraft_type: type,
+          });
+        }
+        return next;
+      });
+    },
+    []
+  );
 
   const fetchFeed = useCallback(async () => {
     const proxyEndpoints = ["/api/radar/", "/radar.php"];
@@ -561,7 +578,7 @@ export function RadarSection() {
                       type="button"
                       onMouseEnter={() => setSelectedId(f.id)}
                       onClick={() =>
-                        setSelectedId((prev) => (prev === f.id ? null : f.id))
+                        handleSelectAircraft(f.id, f.callsign, f.type)
                       }
                       className={`w-full grid grid-cols-5 gap-2 px-4 py-2.5 text-left font-mono text-xs items-center transition-colors cursor-pointer ${isHighlighted
                         ? "bg-[#d4a24c]/20"
@@ -618,9 +635,16 @@ export function RadarSection() {
                     key={city.name}
                     type="button"
                     onClick={() =>
-                      setActiveCity((prev) =>
-                        prev?.name === city.name ? null : city
-                      )
+                      setActiveCity((prev) => {
+                        const next = prev?.name === city.name ? null : city;
+                        if (next) {
+                          trackGaEvent("radar_destination_select", {
+                            destination: city.name,
+                            airport: city.distanceLabel,
+                          });
+                        }
+                        return next;
+                      })
                     }
                     className={`text-xs font-normal px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${isActive
                       ? "border-[#d4a24c] bg-[#d4a24c] text-[#080807] font-medium"
@@ -884,7 +908,7 @@ export function RadarSection() {
                   type="button"
                   onMouseEnter={() => setSelectedId(b.id)}
                   onClick={() =>
-                    setSelectedId((prev) => (prev === b.id ? null : b.id))
+                    handleSelectAircraft(b.id, b.callsign, b.type)
                   }
                   aria-label={`${b.callsign}${fmtAltShort(b) ? ` ${fmtAltShort(b)}` : ""} — ${b.type} at ${fmtAltFull(b)}`}
                   style={{

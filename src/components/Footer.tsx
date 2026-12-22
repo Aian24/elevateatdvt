@@ -29,7 +29,7 @@ export function Footer() {
             >
               {SITE.phoneDashed}
             </TrackedAnchor>{" "}
-            · Deer Valley Airport ({SITE.address.icao})
+            · Deer Valley Airport ({SITE.address.icao}) · elevateatdvt.com
           </p>
         </div>
 

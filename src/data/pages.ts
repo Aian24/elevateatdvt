@@ -85,9 +85,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How do I request membership or a tour?",
     answer:
-      "Use the request access form, call 480-251-5537, or email jonathant@elevateatdvt.com. Operations reviews inquiries privately.",
+      "Use the Request Access form or call Operations at 480-251-5537. Inquiries are reviewed privately.",
     schemaAnswer:
-      "Use the request access form on elevateatdvt.com, call 480-251-5537, or email jonathant@elevateatdvt.com.",
+      "Use the Request Access form on elevateatdvt.com or call Operations at 480-251-5537.",
     links: [{ label: "Request access form", href: "/#contact" }],
   },
   {
@@ -142,9 +142,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How do pilots coordinate fuel orders and cars-to-the-wing arrivals?",
     answer:
-      "Flight crews coordinate directly with Operations Lead Jonathan Tribble by phone at 480-251-5537 or by email at jonathant@elevateatdvt.com for pre-staged aircraft, Jet-A uplift, and ramp vehicle access.",
+      "Flight crews coordinate directly with Operations Lead Jonathan Tribble by phone at 480-251-5537 or through the Request Access form for pre-staged aircraft, Jet-A uplift, and ramp vehicle access.",
     schemaAnswer:
-      "Flight crews coordinate directly with Operations Lead Jonathan Tribble at 480-251-5537 or jonathant@elevateatdvt.com for pre-staged aircraft, Jet-A uplift, and ramp vehicle access.",
+      "Flight crews coordinate directly with Operations Lead Jonathan Tribble at 480-251-5537 or via elevateatdvt.com for pre-staged aircraft, Jet-A uplift, and ramp vehicle access.",
   },
   {
     question: "Can I schedule a private hangar tour before applying for membership?",

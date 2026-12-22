@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import dns from "node:dns/promises";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -13,7 +14,9 @@ interface InquirePayload {
   source_page?: string;
   landing_page?: string;
   company_url?: string;
+  website_url?: string;
   form_started?: number;
+  _token?: string;
 }
 
 interface SmtpConfig {
@@ -27,21 +30,50 @@ interface SmtpConfig {
 
 const INQUIRY_TO = process.env.INQUIRE_TO_EMAIL || "jonathant@elevateatdvt.com";
 const RATE_LIMIT_MAX = 3;
+const EMAIL_RATE_LIMIT_MAX = 2;
 const RATE_LIMIT_WINDOW_SEC = 3600;
+const DEDUP_WINDOW_SEC = 86400;
 const MIN_FILL_SECONDS = 2;
 const MAX_FILL_SECONDS = 86400;
 const TOKEN_SKEW_MAX = 120;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const ALLOWED_ORIGINS = new Set([
+  "elevateatdvt.com",
+  "www.elevateatdvt.com",
+  "localhost",
+  "127.0.0.1",
+]);
 
 const BLOCKED_DOMAINS = new Set([
   "mailinator.com",
   "guerrillamail.com",
-  "10minutemail.com",
-  "tempmail.com",
-  "trashmail.com",
-  "yopmail.com",
-  "sharklasers.com",
+  "guerrillamail.info",
+  "guerrillamail.net",
+  "guerrillamail.org",
   "guerrillamailblock.com",
+  "grr.la",
+  "pokemail.net",
+  "10minutemail.com",
+  "10minutemail.net",
+  "tempmail.com",
+  "tempmailo.com",
+  "temp-mail.org",
+  "temp-mail.io",
+  "trashmail.com",
+  "trashmail.net",
+  "yopmail.com",
+  "yopmail.fr",
+  "sharklasers.com",
+  "maildrop.cc",
+  "getnada.com",
+  "dispostable.com",
+  "fakeinbox.com",
+  "mohmal.com",
+  "throwawaymail.com",
+  "burnermail.io",
+  "spam4.me",
+  "mailnesia.com",
 ]);
 
 const SPAM_WORDS = [
@@ -51,16 +83,35 @@ const SPAM_WORDS = [
   "bitcoin",
   "nft",
   "forex",
-  "seo service",
-  "backlink",
-  "porn",
-  "onlyfans",
   "casino",
   "lottery",
   "prize winner",
+  "porn",
+  "onlyfans",
+  "seo service",
+  "backlink",
+  "guest post",
+  "web design",
+  "redesign your website",
+  "lead generation",
   "click here",
   "make money fast",
-  "guest post",
+  "curating",
+  "tour of experiences",
+  "activations",
+  "investor deck",
+  "pitch deck",
+  "sponsorship",
+  "20-minute call",
+  "calendly",
+  "whatsapp",
+  "telegram",
+  "unsubscribe",
+  "opt out",
+  "opt-out",
+  "kindly revert",
+  "dear sir/madam",
+  "merchant cash",
 ];
 
 function sanitizeField(v: unknown): string {
@@ -79,6 +130,223 @@ function getDataDir(): string {
     // serverless read-only filesystem fallback (e.g. Vercel)
   }
   return dir;
+}
+
+function getTokenSecret(dataDir: string): string {
+  const envSecret = (process.env.INQUIRE_TOKEN_SECRET || "").trim();
+  if (envSecret.length >= 16) return envSecret;
+
+  const secretPath = path.join(dataDir, ".inquire-secret");
+  try {
+    if (fs.existsSync(secretPath)) {
+      const saved = fs.readFileSync(secretPath, "utf8").trim();
+      if (saved.length >= 32) return saved;
+    }
+    const generated = crypto.randomBytes(32).toString("hex");
+    fs.writeFileSync(secretPath, generated, { mode: 0o600 });
+    return generated;
+  } catch {
+    const fallbackSeed = `${INQUIRY_TO}|${process.env.SMTP_PASS || "elevate-dvt-2026"}`;
+    return crypto.createHash("sha256").update(fallbackSeed).digest("hex");
+  }
+}
+
+function issueToken(secret: string, nowSec: number): string {
+  const nonce = crypto.randomBytes(10).toString("hex");
+  const payload = `${nowSec}.${nonce}`;
+  const sig = crypto
+    .createHmac("sha256", secret)
+    .update(payload)
+    .digest("hex");
+  return `${payload}.${sig}`;
+}
+
+function verifyToken(
+  token: string,
+  secret: string,
+  nowSec: number,
+  dataDir: string
+): { valid: boolean; reason?: string } {
+  const parts = token.split(".");
+  if (parts.length !== 3) return { valid: false, reason: "malformed" };
+
+  const [tsRaw, nonce, sig] = parts;
+  const ts = Number(tsRaw);
+  if (
+    !Number.isFinite(ts) ||
+    !/^[a-f0-9]{20}$/.test(nonce) ||
+    !/^[a-f0-9]{64}$/.test(sig)
+  ) {
+    return { valid: false, reason: "format" };
+  }
+
+  const expectedSig = crypto
+    .createHmac("sha256", secret)
+    .update(`${tsRaw}.${nonce}`)
+    .digest("hex");
+  const sigBuf = Buffer.from(sig, "hex");
+  const expBuf = Buffer.from(expectedSig, "hex");
+  if (
+    sigBuf.length !== expBuf.length ||
+    !crypto.timingSafeEqual(sigBuf, expBuf)
+  ) {
+    return { valid: false, reason: "signature" };
+  }
+
+  const age = nowSec - ts;
+  if (age < MIN_FILL_SECONDS || age > MAX_FILL_SECONDS || ts > nowSec + TOKEN_SKEW_MAX) {
+    return { valid: false, reason: `age=${age}` };
+  }
+
+  const usedPath = path.join(dataDir, "used_tokens.json");
+  let used: Record<string, number> = {};
+  try {
+    if (fs.existsSync(usedPath)) {
+      used = JSON.parse(fs.readFileSync(usedPath, "utf8")) as Record<
+        string,
+        number
+      >;
+    }
+  } catch {
+    used = {};
+  }
+
+  if (used[nonce]) {
+    return { valid: false, reason: "replay" };
+  }
+
+  const pruned: Record<string, number> = {};
+  for (const [k, v] of Object.entries(used)) {
+    if (nowSec - Number(v) < DEDUP_WINDOW_SEC) {
+      pruned[k] = Number(v);
+    }
+  }
+  pruned[nonce] = nowSec;
+  try {
+    fs.writeFileSync(usedPath, JSON.stringify(pruned));
+  } catch {
+    // ignore on read-only fs
+  }
+
+  return { valid: true };
+}
+
+function isAllowedOrigin(req: Request): boolean {
+  const originHeader =
+    req.headers.get("origin") || req.headers.get("referer") || "";
+  if (!originHeader) return true;
+  try {
+    const parsed = new URL(originHeader);
+    return ALLOWED_ORIGINS.has(parsed.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+async function hasValidMailDomain(domain: string): Promise<boolean> {
+  if (!domain) return false;
+  const timeout = new Promise<"timeout">((resolve) =>
+    setTimeout(() => resolve("timeout"), 1800)
+  );
+  try {
+    const result = await Promise.race([
+      dns.resolveMx(domain).then((mx) => mx.length > 0),
+      timeout,
+    ]);
+    if (result === "timeout") return true;
+    if (result) return true;
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    if (code !== "ENOTFOUND" && code !== "ENODATA") {
+      return true;
+    }
+  }
+
+  try {
+    const aResult = await Promise.race([
+      dns.resolve4(domain).then((a) => a.length > 0),
+      timeout,
+    ]);
+    if (aResult === "timeout") return true;
+    return aResult;
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    return code !== "ENOTFOUND" && code !== "ENODATA";
+  }
+}
+
+function checkAndUpdateRateLimit(
+  filePath: string,
+  nowSec: number,
+  windowSec: number,
+  maxHits: number
+): boolean {
+  let timestamps: number[] = [];
+  try {
+    if (fs.existsSync(filePath)) {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as {
+        ts?: number[];
+      };
+      timestamps = (parsed.ts || []).filter(
+        (t) => nowSec - Number(t) < windowSec
+      );
+    }
+  } catch {
+    timestamps = [];
+  }
+
+  if (timestamps.length >= maxHits) {
+    return false;
+  }
+
+  timestamps.push(nowSec);
+  try {
+    fs.writeFileSync(filePath, JSON.stringify({ ts: timestamps }));
+  } catch {
+    // ignore if read-only
+  }
+  return true;
+}
+
+function isDuplicateSubmission(
+  dataDir: string,
+  email: string,
+  notes: string,
+  nowSec: number
+): boolean {
+  const norm = `${email.toLowerCase()}|${notes.toLowerCase().replace(/\s+/g, " ").trim()}`;
+  const hash = crypto.createHash("sha256").update(norm).digest("hex");
+  const dedupPath = path.join(dataDir, "recent_hashes.json");
+
+  let recent: Record<string, number> = {};
+  try {
+    if (fs.existsSync(dedupPath)) {
+      recent = JSON.parse(fs.readFileSync(dedupPath, "utf8")) as Record<
+        string,
+        number
+      >;
+    }
+  } catch {
+    recent = {};
+  }
+
+  if (recent[hash] && nowSec - Number(recent[hash]) < DEDUP_WINDOW_SEC) {
+    return true;
+  }
+
+  const pruned: Record<string, number> = {};
+  for (const [k, v] of Object.entries(recent)) {
+    if (nowSec - Number(v) < DEDUP_WINDOW_SEC) {
+      pruned[k] = Number(v);
+    }
+  }
+  pruned[hash] = nowSec;
+  try {
+    fs.writeFileSync(dedupPath, JSON.stringify(pruned));
+  } catch {
+    // ignore on read-only fs
+  }
+  return false;
 }
 
 function loadSmtpConfig(): SmtpConfig | null {
@@ -108,10 +376,7 @@ function loadSmtpConfig(): SmtpConfig | null {
       if (!fs.existsSync(/*turbopackIgnore: true*/ cfgPath)) continue;
       const raw = JSON.parse(
         fs.readFileSync(/*turbopackIgnore: true*/ cfgPath, "utf8")
-      ) as Record<
-        string,
-        unknown
-      >;
+      ) as Record<string, unknown>;
       const host = String(raw.host || "").trim();
       const user = String(raw.user || "").trim();
       const pass = String(raw.pass || "").trim();
@@ -140,6 +405,23 @@ function appendLog(dataDir: string, file: string, line: string) {
   }
 }
 
+export async function GET(req: Request) {
+  if (!isAllowedOrigin(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Forbidden origin." },
+      { status: 403 }
+    );
+  }
+  const dataDir = getDataDir();
+  const secret = getTokenSecret(dataDir);
+  const nowSec = Math.floor(Date.now() / 1000);
+  const token = issueToken(secret, nowSec);
+  return NextResponse.json(
+    { ok: true, token },
+    { headers: { "Cache-Control": "no-store" } }
+  );
+}
+
 export async function POST(req: Request) {
   const dataDir = getDataDir();
   const ip =
@@ -148,6 +430,14 @@ export async function POST(req: Request) {
     "0.0.0.0";
   const nowSec = Math.floor(Date.now() / 1000);
   const nowIso = new Date().toISOString();
+
+  if (!isAllowedOrigin(req)) {
+    appendLog(dataDir, "spam.log", `${nowIso}\t${ip}\tbad_origin`);
+    return NextResponse.json(
+      { ok: false, error: "Forbidden origin." },
+      { status: 403 }
+    );
+  }
 
   try {
     const body = (await req.json()) as InquirePayload;
@@ -160,10 +450,12 @@ export async function POST(req: Request) {
     const sourcePage = sanitizeField(body.source_page).slice(0, 160);
     const landingPage = sanitizeField(body.landing_page).slice(0, 220);
     const honeypot = String(body.company_url || "").trim();
+    const honeypotAlt = String(body.website_url || "").trim();
     const started = Number(body.form_started || 0);
+    const token = String(body._token || "").trim();
 
-    // 1. Honeypot — silent ok to avoid tipping off bots
-    if (honeypot.length > 0) {
+    // 1. Dual honeypot — silent ok to avoid tipping off bots
+    if (honeypot.length > 0 || honeypotAlt.length > 0) {
       appendLog(
         dataDir,
         "spam.log",
@@ -172,31 +464,43 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    // 2. Timing guard when client sends form_started
-    if (started > 0) {
-      const elapsed = nowSec - started;
-      if (
-        elapsed < MIN_FILL_SECONDS ||
-        elapsed > MAX_FILL_SECONDS ||
-        started > nowSec + TOKEN_SKEW_MAX
-      ) {
-        appendLog(
-          dataDir,
-          "spam.log",
-          `${nowIso}\t${ip}\ttoo_fast_or_stale\t${name}\t${email}\telapsed=${elapsed}`
-        );
-        return NextResponse.json({ ok: true });
-      }
+    // 2. Signed challenge token check
+    const secret = getTokenSecret(dataDir);
+    const tokenCheck = verifyToken(token, secret, nowSec, dataDir);
+    if (!tokenCheck.valid) {
+      appendLog(
+        dataDir,
+        "spam.log",
+        `${nowIso}\t${ip}\ttoken:${tokenCheck.reason}\t${name}\t${email}`
+      );
+      return NextResponse.json({ ok: true });
     }
 
-    // 3. Field validation
+    // 3. Mandatory timing guard
+    const elapsed = nowSec - started;
+    if (
+      !Number.isFinite(started) ||
+      started <= 0 ||
+      elapsed < MIN_FILL_SECONDS ||
+      elapsed > MAX_FILL_SECONDS ||
+      started > nowSec + TOKEN_SKEW_MAX
+    ) {
+      appendLog(
+        dataDir,
+        "spam.log",
+        `${nowIso}\t${ip}\ttoo_fast_or_stale\t${name}\t${email}\telapsed=${elapsed}`
+      );
+      return NextResponse.json({ ok: true });
+    }
+
+    // 4. Field validation
     if (!name || name.length < 2 || name.length > 120) {
       return NextResponse.json(
         { ok: false, error: "Please provide your name." },
         { status: 400 }
       );
     }
-    if (!email || !EMAIL_RE.test(email) || email.length > 180) {
+    if (!email || !EMAIL_RE.test(email) || email.includes("..") || email.length > 180) {
       return NextResponse.json(
         { ok: false, error: "Please provide a valid email." },
         { status: 400 }
@@ -209,7 +513,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 4. Disposable domain check
+    // 5. Disposable domain & MX verification
     const domain = email.split("@")[1]?.toLowerCase() || "";
     if (domain && BLOCKED_DOMAINS.has(domain)) {
       appendLog(
@@ -220,13 +524,27 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    // 5. Content heuristics
-    const urlMatches = `${notes} ${name}`.match(/https?:\/\/|www\./gi);
-    if (urlMatches && urlMatches.length >= 2) {
+    if (!(await hasValidMailDomain(domain))) {
       appendLog(
         dataDir,
         "spam.log",
-        `${nowIso}\t${ip}\ttoo_many_links\t${name}\t${email}`
+        `${nowIso}\t${ip}\tinvalid_mx:${domain}\t${name}\t${email}`
+      );
+      return NextResponse.json(
+        { ok: false, error: "Please provide a valid email domain." },
+        { status: 400 }
+      );
+    }
+
+    // 6. Content, URL & cold-outreach heuristics
+    const suspiciousLinks = `${name} ${notes}`.match(
+      /https?:\/\/|www\.|bit\.ly\/|tinyurl\.com\/|t\.me\/|wa\.me\/|<a\s|<script|\]\(https?:\/\//gi
+    );
+    if (suspiciousLinks && suspiciousLinks.length > 0) {
+      appendLog(
+        dataDir,
+        "spam.log",
+        `${nowIso}\t${ip}\tlink_spam\t${name}\t${email}`
       );
       return NextResponse.json({ ok: true });
     }
@@ -243,28 +561,20 @@ export async function POST(req: Request) {
       }
     }
 
-    // 6. Per-IP rate limiting
-    const rateHash = crypto.createHash("sha256").update(ip).digest("hex");
-    const ratePath = path.join(dataDir, `rate_${rateHash}.json`);
-    let timestamps: number[] = [];
-    try {
-      if (fs.existsSync(ratePath)) {
-        const parsed = JSON.parse(fs.readFileSync(ratePath, "utf8")) as {
-          ts?: number[];
-        };
-        timestamps = (parsed.ts || []).filter(
-          (t) => nowSec - Number(t) < RATE_LIMIT_WINDOW_SEC
-        );
-      }
-    } catch {
-      timestamps = [];
-    }
-
-    if (timestamps.length >= RATE_LIMIT_MAX) {
+    // 7. Per-IP and per-email rate limiting + duplicate payload guard
+    const ipHash = crypto.createHash("sha256").update(ip).digest("hex");
+    if (
+      !checkAndUpdateRateLimit(
+        path.join(dataDir, `rate_${ipHash}.json`),
+        nowSec,
+        RATE_LIMIT_WINDOW_SEC,
+        RATE_LIMIT_MAX
+      )
+    ) {
       appendLog(
         dataDir,
         "spam.log",
-        `${nowIso}\t${ip}\trate_limit\t${name}\t${email}`
+        `${nowIso}\t${ip}\trate_limit_ip\t${name}\t${email}`
       );
       return NextResponse.json(
         {
@@ -276,14 +586,43 @@ export async function POST(req: Request) {
       );
     }
 
-    timestamps.push(nowSec);
-    try {
-      fs.writeFileSync(ratePath, JSON.stringify({ ts: timestamps }));
-    } catch {
-      // ignore if read-only
+    const emailHash = crypto
+      .createHash("sha256")
+      .update(email.toLowerCase())
+      .digest("hex");
+    if (
+      !checkAndUpdateRateLimit(
+        path.join(dataDir, `rate_email_${emailHash}.json`),
+        nowSec,
+        RATE_LIMIT_WINDOW_SEC,
+        EMAIL_RATE_LIMIT_MAX
+      )
+    ) {
+      appendLog(
+        dataDir,
+        "spam.log",
+        `${nowIso}\t${ip}\trate_limit_email\t${name}\t${email}`
+      );
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "We already received an inquiry from this email recently. Please call 480-251-5537 if urgent.",
+        },
+        { status: 429 }
+      );
     }
 
-    // 7. Record accepted inquiry privately in .form-data/inquiries.tsv
+    if (isDuplicateSubmission(dataDir, email, notes, nowSec)) {
+      appendLog(
+        dataDir,
+        "spam.log",
+        `${nowIso}\t${ip}\tduplicate_payload\t${name}\t${email}`
+      );
+      return NextResponse.json({ ok: true });
+    }
+
+    // 8. Record accepted inquiry privately in .form-data/inquiries.tsv
     appendLog(
       dataDir,
       "inquiries.tsv",
@@ -291,8 +630,8 @@ export async function POST(req: Request) {
     );
 
     const subject = interest
-      ? `Elevate inquiry (${interest}) from ${name}`
-      : `Elevate inquiry from ${name}`;
+      ? `[Elevate Web Lead] ${interest} — ${name}`
+      : `[Elevate Web Lead] Inquiry from ${name}`;
     const mailBody = [
       "New Elevate at DVT inquiry",
       "=========================",
@@ -312,7 +651,7 @@ export async function POST(req: Request) {
       notes || "None",
     ].join("\n");
 
-    // 8A. Google Workspace / SMTP delivery (from env or .form-data/smtp.json)
+    // 9A. Google Workspace / SMTP delivery (from env or .form-data/smtp.json)
     const smtpCfg = loadSmtpConfig();
     if (smtpCfg) {
       try {
@@ -328,13 +667,14 @@ export async function POST(req: Request) {
         });
 
         await transporter.sendMail({
-          from: `"${smtpCfg.from_name}" <${smtpCfg.from}>`,
+          from: `"${sanitizeField(smtpCfg.from_name)}" <${sanitizeField(smtpCfg.from)}>`,
           to: INQUIRY_TO,
           replyTo: email,
           subject,
           text: mailBody,
           headers: {
             "X-Mailer": "ElevateInquiryForm",
+            "X-Elevate-Source": "website-form",
             "X-Elevate-Recipient": "jonathan-tribble",
           },
         });
@@ -344,7 +684,7 @@ export async function POST(req: Request) {
           "mail.log",
           `${nowIso}\tto=${INQUIRY_TO}\tsent=1\tvia=smtp${smtpCfg.port}\tfrom=${email}`
         );
-        return NextResponse.json({ ok: true, to: INQUIRY_TO });
+        return NextResponse.json({ ok: true });
       } catch (err) {
         const msg = sanitizeField(
           err instanceof Error ? err.message : String(err)
@@ -354,14 +694,14 @@ export async function POST(req: Request) {
           {
             ok: false,
             error:
-              "Could not send email just now. Please call 480-251-5537 or email jonathant@elevateatdvt.com.",
+              "Could not send email just now. Please call 480-251-5537.",
           },
           { status: 502 }
         );
       }
     }
 
-    // 8B. Optional Webhook fallback
+    // 9B. Optional Webhook fallback
     const webhookUrl = process.env.INQUIRE_WEBHOOK_URL;
     if (webhookUrl) {
       const fwd = await fetch(webhookUrl, {
@@ -383,10 +723,10 @@ export async function POST(req: Request) {
           { status: 502 }
         );
       }
-      return NextResponse.json({ ok: true, to: INQUIRY_TO });
+      return NextResponse.json({ ok: true });
     }
 
-    // 8C. Optional Resend fallback
+    // 9C. Optional Resend fallback
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
       const emailRes = await fetch("https://api.resend.com/emails", {
@@ -411,7 +751,7 @@ export async function POST(req: Request) {
           { status: 502 }
         );
       }
-      return NextResponse.json({ ok: true, to: INQUIRY_TO });
+      return NextResponse.json({ ok: true });
     }
 
     // No mail provider configured (local dev / demo)

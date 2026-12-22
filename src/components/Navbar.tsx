@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import { NAV_ITEMS, SITE } from "@/data/site";
 import { TrackedAnchor } from "@/components/TrackedAnchor";
+import { trackGaEvent } from "@/lib/analytics";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -126,6 +127,12 @@ export function Navbar() {
 
             <Link
               href="/#contact"
+              onClick={() =>
+                trackGaEvent("cta_click", {
+                  cta_label: "request_access",
+                  location: "navbar_desktop",
+                })
+              }
               className={`hidden sm:inline-flex items-center justify-center whitespace-nowrap shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] xl:tracking-[0.2em] px-4 xl:px-5 py-2.5 rounded-sm transition-all ${isHome && activeSection === "contact"
                   ? "bg-[#f2c977] text-[#080807] ring-2 ring-[#d4a24c]/60 shadow-[0_0_20px_rgba(212,162,76,0.45)]"
                   : "bg-[#d4a24c] hover:bg-[#f2c977] text-[#080807]"
@@ -196,7 +203,13 @@ export function Navbar() {
                 </TrackedAnchor>
                 <Link
                   href="/#contact"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => {
+                    trackGaEvent("cta_click", {
+                      cta_label: "request_access",
+                      location: "navbar_mobile",
+                    });
+                    setMobileOpen(false);
+                  }}
                   className="inline-flex items-center justify-center bg-[#d4a24c] text-[#080807] text-xs font-semibold uppercase tracking-[0.2em] px-4 py-3 rounded-sm"
                 >
                   Request access

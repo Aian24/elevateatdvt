@@ -11,7 +11,7 @@ export const SITE = {
   phoneDashed: "480-251-5537",
   phoneHref: "tel:+14802515537",
   phoneSchema: "+1-480-251-5537",
-  email: "jonathant@elevateatdvt.com",
+  emailParts: ["jonathant", "elevateatdvt.com"] as const,
   operationsLead: "Jonathan Tribble",
   operationsRole: "Operations",
   address: {
@@ -204,6 +204,7 @@ export function buildHomeJsonLd() {
         "@id": `${url}/#website`,
         url: `${url}/`,
         name: SITE.name,
+        alternateName: ["ElevateatDVT", "Elevate DVT", "elevateatdvt.com"],
         description: "Private luxury hangar at Deer Valley Airport (KDVT).",
         publisher: { "@id": `${url}/#organization` },
         inLanguage: "en-US",
@@ -223,7 +224,11 @@ export function buildHomeJsonLd() {
         "@type": "LocalBusiness",
         "@id": `${url}/#localbusiness`,
         name: SITE.name,
-        alternateName: "Elevate Hangar Deer Valley",
+        alternateName: [
+          "ElevateatDVT",
+          "Elevate DVT",
+          "Elevate Hangar Deer Valley",
+        ],
         url: `${url}/`,
         image: [
           `${url}/assets/og-image.jpg`,
@@ -236,7 +241,6 @@ export function buildHomeJsonLd() {
           height: 180,
         },
         telephone: SITE.phoneSchema,
-        email: SITE.email,
         priceRange: "$$$$",
         description:
           "Private luxury hangar membership at Deer Valley Airport (KDVT) offering priority runway access, competitive Jet-A pricing, lounge, boardroom, and full-service line handling.",
@@ -351,6 +355,7 @@ export function buildHomeJsonLd() {
         "@type": "Organization",
         "@id": `${url}/#organization`,
         name: SITE.name,
+        alternateName: ["ElevateatDVT", "Elevate DVT", "elevateatdvt.com"],
         url: `${url}/`,
         logo: {
           "@type": "ImageObject",
@@ -359,7 +364,6 @@ export function buildHomeJsonLd() {
           height: 180,
         },
         telephone: SITE.phoneSchema,
-        email: SITE.email,
         address: {
           "@type": "PostalAddress",
           streetAddress: SITE.address.street,
@@ -376,7 +380,6 @@ export function buildHomeJsonLd() {
         jobTitle: SITE.operationsRole,
         worksFor: { "@id": `${url}/#organization` },
         telephone: SITE.phoneSchema,
-        email: SITE.email,
         url: `${url}/#contact`,
       },
     ],

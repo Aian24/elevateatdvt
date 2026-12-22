@@ -1,0 +1,26 @@
+# Apache / Plesk Static Export Parity for elevateatdvt.com
+# Mirrors src/proxy.ts and next.config.ts headers when deployed via `npm run build:plesk`.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and canonicalize www.elevateatdvt.com -> https://elevateatdvt.com (301)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.elevateatdvt\.com$ [NC]
+  RewriteRule ^(.*)$ https://elevateatdvt.com/$1 [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"
+
+  <FilesMatch "\.(webp|png|jpg|jpeg|ico|svg|mp4|webm|woff2|css|js)$">
+    Header set Cache-Control "public, max-age=31536000, stale-while-revalidate=86400"
+  </FilesMatch>
+</IfModule>

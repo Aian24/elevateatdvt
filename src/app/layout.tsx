@@ -39,12 +39,24 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.baseUrl),
+  applicationName: "ElevateatDVT",
   title: {
     default: "Elevate at DVT — Private Luxury Hangar at Deer Valley Airport",
     template: "%s | Elevate at DVT",
   },
   description:
     "The premier luxury hangar at Deer Valley Airport (KDVT) in Phoenix, AZ 85027. Discreet private aviation, priority runway access, and competitive Jet-A fuel.",
+  keywords: [
+    "Elevate at DVT",
+    "ElevateatDVT",
+    "elevateatdvt",
+    "Elevate DVT",
+    "Deer Valley Airport private hangar",
+    "KDVT luxury hangar",
+    "Phoenix private aviation hangar",
+    "Scottsdale hangar alternative",
+    "Jet-A fuel KDVT",
+  ],
   authors: [{ name: SITE.name }],
   robots: SITE.isDemoMode
     ? { index: false, follow: false }

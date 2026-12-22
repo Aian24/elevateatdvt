@@ -42,7 +42,7 @@ try {
   copyFiltered(path.join(root, "public"), path.join(stageDir, "public"));
 
   // Next.js static export requires force-static on metadata routes (incompatible with cacheComponents)
-  for (const metaFile of ["robots.ts", "sitemap.ts"]) {
+  for (const metaFile of ["robots.ts", "sitemap.ts", "manifest.ts"]) {
     const mp = path.join(stageDir, "src", "app", metaFile);
     if (fs.existsSync(mp)) {
       fs.writeFileSync(mp, `export const dynamic = "force-static";\n${fs.readFileSync(mp, "utf8")}`);

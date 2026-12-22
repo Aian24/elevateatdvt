@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 import { SITE } from "@/data/site";
-import { trackGaEvent } from "@/lib/analytics";
+import { ProtectedEmail } from "@/components/ProtectedEmail";
 import {
+  fetchChallengeToken,
   getInterestPlaceholder,
   INQUIRY_INTERESTS,
   type InquiryInterestId,
@@ -30,6 +31,8 @@ export function RequestAccessForm({
 }: RequestAccessFormProps) {
   const uid = useId();
   const startedAtRef = useRef<number>(0);
+  const tokenRef = useRef<string>("");
+  const tokenPromiseRef = useRef<Promise<string> | null>(null);
   const sourcePageRef = useRef<string>(sourcePage || "/");
   const landingPageRef = useRef<string>(sourcePage || "/");
   const [interest, setInterest] = useState<InquiryInterestId>(defaultInterest);
@@ -38,6 +41,7 @@ export function RequestAccessForm({
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [honeypotAlt, setHoneypotAlt] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">(
     "idle"
   );
@@ -48,6 +52,15 @@ export function RequestAccessForm({
     const ctx = recordLandingContext();
     sourcePageRef.current = sourcePage || ctx.currentPath;
     landingPageRef.current = ctx.landingPage;
+    let active = true;
+    const p = fetchChallengeToken().then((t) => {
+      if (active && t) tokenRef.current = t;
+      return t;
+    });
+    tokenPromiseRef.current = p;
+    return () => {
+      active = false;
+    };
   }, [sourcePage]);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -62,6 +75,10 @@ export function RequestAccessForm({
     setFeedback("Sending…");
 
     try {
+      const token =
+        tokenRef.current ||
+        (tokenPromiseRef.current ? await tokenPromiseRef.current : "") ||
+        (await fetchChallengeToken());
       await submitInquiry({
         name,
         email,
@@ -71,7 +88,9 @@ export function RequestAccessForm({
         sourcePage: sourcePageRef.current,
         landingPage: landingPageRef.current,
         honeypot,
+        honeypotAlt,
         startedAt: startedAtRef.current,
+        token,
       });
 
       setStatus("ok");
@@ -81,10 +100,15 @@ export function RequestAccessForm({
       setPhone("");
       setNotes("");
       startedAtRef.current = Math.floor(Date.now() / 1000);
+      tokenRef.current = "";
+      tokenPromiseRef.current = fetchChallengeToken().then((t) => {
+        if (t) tokenRef.current = t;
+        return t;
+      });
     } catch {
       setStatus("err");
       setFeedback(
-        `Couldn't send just now. Email ${SITE.email} or call ${SITE.phoneDashed}.`
+        `Couldn't send just now. Please call ${SITE.phoneDashed} or use the email link below.`
       );
     }
   };
@@ -105,6 +129,17 @@ export function RequestAccessForm({
             autoComplete="off"
             value={honeypot}
             onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </label>
+        <label>
+          Business URL
+          <input
+            type="text"
+            name="website_url"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypotAlt}
+            onChange={(e) => setHoneypotAlt(e.target.value)}
           />
         </label>
       </div>
@@ -201,20 +236,12 @@ export function RequestAccessForm({
         </button>
 
         {showEmailLink && (
-          <a
-            href={`mailto:${SITE.email}`}
-            onClick={() =>
-              trackGaEvent("contact_click", {
-                method: "email",
-                contact_type: "email",
-                location: emailLocation,
-              })
-            }
+          <ProtectedEmail
+            location={emailLocation}
+            showIcon
+            fallbackText="Email Operations"
             className="inline-flex items-center gap-2 text-xs tracking-[0.08em] text-white/80 underline underline-offset-4 decoration-white/30 hover:text-[#f2c977] transition-colors"
-          >
-            <Mail className="w-3.5 h-3.5 text-[#d4a24c]" />
-            <span>{SITE.email}</span>
-          </a>
+          />
         )}
       </div>
 
