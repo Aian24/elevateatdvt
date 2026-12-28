@@ -15,7 +15,7 @@ export interface LiveAircraft {
   lon: number;
 }
 
-const DVT = { lat: SITE.address.lat, lon: SITE.address.lon };
+const DVT = { lat: SITE.airportCoords.lat, lon: SITE.airportCoords.lon };
 const RANGE_NM = 30;
 const CACHE_TTL_MS = 10_000;
 

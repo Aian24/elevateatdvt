@@ -151,10 +151,10 @@ export default function FacilityPage() {
             </h2>
             <p className="font-light text-base leading-relaxed text-white/78">
               Deer Valley Airport is one of the busiest general aviation airports
-              in the United States, handling over 100,000 operations annually. Its
-              location in north Phoenix provides fast access to Scottsdale,
-              Paradise Valley, and the I-17 corridor without the congestion of Sky
-              Harbor.
+              in the United States, handling nearly 500,000 takeoffs and landings
+              in 2025. Its location in north Phoenix provides fast access to
+              Scottsdale, Paradise Valley, and the I-17 corridor without the
+              congestion of Sky Harbor.
             </p>
             <p className="font-light text-base leading-relaxed text-white/78">
               From Elevate, members stage for Aspen, Van Nuys, Jackson Hole, Cabo,

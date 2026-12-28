@@ -25,10 +25,14 @@ export const SITE = {
     airportName: "Phoenix Deer Valley Airport",
     iata: "DVT",
     icao: "KDVT",
-    lat: 33.6883,
-    lon: -112.0825,
+    lat: 33.6925477,
+    lon: -112.0959256,
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=22644+N+17th+Ave+Phoenix+AZ+85027",
+  },
+  airportCoords: {
+    lat: 33.6883,
+    lon: -112.0825,
   },
   gaId: "G-980Q8MQ8YE",
 } as const;

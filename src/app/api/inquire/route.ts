@@ -101,10 +101,8 @@ const SPAM_WORDS = [
   "activations",
   "investor deck",
   "pitch deck",
-  "sponsorship",
   "20-minute call",
   "calendly",
-  "whatsapp",
   "telegram",
   "unsubscribe",
   "opt out",
@@ -113,6 +111,15 @@ const SPAM_WORDS = [
   "dear sir/madam",
   "merchant cash",
 ];
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+const SPAM_WORD_PATTERNS = SPAM_WORDS.map((word) => ({
+  word,
+  regex: new RegExp(`\\b${escapeRegex(word)}\\b`, "i"),
+}));
 
 function sanitizeField(v: unknown): string {
   return String(v || "")
@@ -536,29 +543,28 @@ export async function POST(req: Request) {
       );
     }
 
-    // 6. Content, URL & cold-outreach heuristics
+    // 6. Content, URL & whole-word keyword checks — flag instead of dropping
+    const spamFlags: string[] = [];
     const suspiciousLinks = `${name} ${notes}`.match(
       /https?:\/\/|www\.|bit\.ly\/|tinyurl\.com\/|t\.me\/|wa\.me\/|<a\s|<script|\]\(https?:\/\//gi
     );
     if (suspiciousLinks && suspiciousLinks.length > 0) {
+      spamFlags.push("link");
+    }
+
+    const blob = `${name} ${notes} ${phone}`;
+    for (const { word, regex } of SPAM_WORD_PATTERNS) {
+      if (regex.test(blob)) {
+        spamFlags.push(`keyword:${word}`);
+      }
+    }
+
+    if (spamFlags.length > 0) {
       appendLog(
         dataDir,
         "spam.log",
-        `${nowIso}\t${ip}\tlink_spam\t${name}\t${email}`
+        `${nowIso}\t${ip}\tflagged:${spamFlags.join(",")}\t${name}\t${email}`
       );
-      return NextResponse.json({ ok: true });
-    }
-
-    const blob = `${name} ${notes} ${phone}`.toLowerCase();
-    for (const word of SPAM_WORDS) {
-      if (blob.includes(word)) {
-        appendLog(
-          dataDir,
-          "spam.log",
-          `${nowIso}\t${ip}\tkeyword:${word}\t${name}\t${email}`
-        );
-        return NextResponse.json({ ok: true });
-      }
     }
 
     // 7. Per-IP and per-email rate limiting + duplicate payload guard
@@ -629,12 +635,17 @@ export async function POST(req: Request) {
       `${nowIso}\t${name}\t${email}\t${phone}\t${sanitizeField(notes)}\t${ip}`
     );
 
-    const subject = interest
+    const baseSubject = interest
       ? `[Elevate Web Lead] ${interest} — ${name}`
       : `[Elevate Web Lead] Inquiry from ${name}`;
+    const subject =
+      spamFlags.length > 0 ? `[Possible spam] ${baseSubject}` : baseSubject;
     const mailBody = [
       "New Elevate at DVT inquiry",
       "=========================",
+      ...(spamFlags.length > 0
+        ? [`Flagged Reason: ${spamFlags.join(", ")}`]
+        : []),
       `To: Jonathan Tribble <${INQUIRY_TO}>`,
       `Name: ${name}`,
       `Email: ${email}`,
@@ -676,6 +687,9 @@ export async function POST(req: Request) {
             "X-Mailer": "ElevateInquiryForm",
             "X-Elevate-Source": "website-form",
             "X-Elevate-Recipient": "jonathan-tribble",
+            ...(spamFlags.length > 0
+              ? { "X-Elevate-Possible-Spam": spamFlags.join(", ") }
+              : {}),
           },
         });
 

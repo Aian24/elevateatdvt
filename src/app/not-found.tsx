@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Compass, Phone } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE } from "@/data/site";
 import { TrackedAnchor } from "@/components/TrackedAnchor";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description:
+    "The requested page could not be found on Elevate at DVT (Phoenix Deer Valley Airport, KDVT).",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (

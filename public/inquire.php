@@ -261,12 +261,11 @@ if ($domain !== '' && function_exists('checkdnsrr') && !checkdnsrr($domain, 'MX'
     exit;
 }
 
-// 6. URL/link & cold-outreach keyword filtering
+// 6. URL/link & whole-word keyword checks — flag instead of dropping
+$spamFlags = [];
 $combined = $name . ' ' . $notes;
 if (preg_match('/https?:\/\/|www\.|bit\.ly\/|tinyurl\.com\/|t\.me\/|wa\.me\/|<a\s|<script|\]\(https?:\/\//i', $combined)) {
-    append_log($dir, 'spam.log', "{$nowIso}\t{$ip}\tlink_spam\t{$name}\t{$email}");
-    echo json_encode(['ok' => true]);
-    exit;
+    $spamFlags[] = 'link';
 }
 
 $spamWords = [
@@ -274,17 +273,18 @@ $spamWords = [
     'prize winner', 'porn', 'onlyfans', 'seo service', 'backlink', 'guest post',
     'web design', 'redesign your website', 'lead generation', 'click here',
     'make money fast', 'curating', 'tour of experiences', 'activations',
-    'investor deck', 'pitch deck', 'sponsorship', '20-minute call', 'calendly',
-    'whatsapp', 'telegram', 'unsubscribe', 'opt out', 'opt-out', 'kindly revert',
+    'investor deck', 'pitch deck', '20-minute call', 'calendly',
+    'telegram', 'unsubscribe', 'opt out', 'opt-out', 'kindly revert',
     'dear sir/madam', 'merchant cash',
 ];
-$blob = strtolower($name . ' ' . $notes . ' ' . $phone);
+$blob = $name . ' ' . $notes . ' ' . $phone;
 foreach ($spamWords as $word) {
-    if (strpos($blob, $word) !== false) {
-        append_log($dir, 'spam.log', "{$nowIso}\t{$ip}\tkeyword:{$word}\t{$name}\t{$email}");
-        echo json_encode(['ok' => true]);
-        exit;
+    if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $blob)) {
+        $spamFlags[] = 'keyword:' . $word;
     }
+}
+if (!empty($spamFlags)) {
+    append_log($dir, 'spam.log', "{$nowIso}\t{$ip}\tflagged:" . implode(',', $spamFlags) . "\t{$name}\t{$email}");
 }
 
 // 7. Rate limiting & duplicate payload guard
@@ -319,16 +319,20 @@ if ($fp) {
 }
 
 $to = 'jonathant@elevateatdvt.com';
-$subject = $interest !== ''
+$baseSubject = $interest !== ''
     ? "[Elevate Web Lead] {$interest} — {$name}"
     : "[Elevate Web Lead] Inquiry from {$name}";
+$subject = !empty($spamFlags) ? "[Possible spam] {$baseSubject}" : $baseSubject;
 $bodyLines = [
     'New Elevate at DVT inquiry',
     '=========================',
-    "Name: {$name}",
-    "Email: {$email}",
-    'Phone: ' . ($phone !== '' ? $phone : 'Not provided'),
 ];
+if (!empty($spamFlags)) {
+    $bodyLines[] = 'Flagged Reason: ' . implode(', ', $spamFlags);
+}
+$bodyLines[] = "Name: {$name}";
+$bodyLines[] = "Email: {$email}";
+$bodyLines[] = 'Phone: ' . ($phone !== '' ? $phone : 'Not provided');
 if ($interest !== '') $bodyLines[] = "Interest: {$interest}";
 if ($sourcePage !== '') $bodyLines[] = "Submitted From: {$sourcePage}";
 if ($landingPage !== '' && $landingPage !== $sourcePage) $bodyLines[] = "First Landing Page: {$landingPage}";
@@ -342,6 +346,7 @@ $safeReply = sanitize_field($email);
 $headers = "From: Elevate at DVT <noreply@elevateatdvt.com>\r\n"
     . "Reply-To: {$safeReply}\r\n"
     . "X-Elevate-Source: website-form\r\n"
+    . (!empty($spamFlags) ? 'X-Elevate-Possible-Spam: ' . implode(', ', $spamFlags) . "\r\n" : '')
     . "Content-Type: text/plain; charset=UTF-8\r\n";
 @mail($to, $subject, implode("\n", $bodyLines), $headers);
 

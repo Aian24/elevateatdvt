@@ -28,7 +28,7 @@ interface Aircraft {
 }
 
 const RADAR_RANGE_NM = 30;
-const DVT = { lat: SITE.address.lat, lon: SITE.address.lon };
+const DVT = { lat: SITE.airportCoords.lat, lon: SITE.airportCoords.lon };
 
 function haversineNm(lat1: number, lon1: number, lat2: number, lon2: number) {
   const R = 3440.065;
